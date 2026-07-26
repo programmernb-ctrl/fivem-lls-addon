@@ -400,7 +400,31 @@ function EnableDispatchService(dispatchService, toggle) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCBC9A21F6A2A679C)  
----This native does not have an official description.
+---struct FireSingleBulletArgs
+---{
+---	alignas(8) float  xStart;
+---	alignas(8) float  yStart;
+---	alignas(8) float  zStart;
+---	alignas(8) float  xEnd;
+---	alignas(8) float  yEnd;
+---	alignas(8) float  zEnd;
+---	alignas(8) Hash   weaponHash;
+---	alignas(8) float  damage;
+---	alignas(8) float  p8;          // often -1.0f in scripts; likely default/sentinel shot float
+---	alignas(8) Ped    instigator;  // confirmed ped GUID
+---	alignas(8) Entity entity2;     // optional entity ref; likely ignore/target-related
+---	alignas(8) Entity entity3;     // optional entity ref; likely ignore/target-related
+---	alignas(8) BOOL   p12;         // main shot behavior flag
+---	alignas(8) BOOL   p13;         // main shot behavior flag
+---	alignas(8) BOOL   p14;
+---	alignas(8) BOOL   p15;         // adds extra internal flag bit
+---	alignas(8) BOOL   p16;
+---	alignas(8) BOOL   p17;         // confirmed BOOL
+---	alignas(8) BOOL   p18;         // adds extra internal flag bit
+---	alignas(8) BOOL   p19;         // confirmed BOOL-like
+---};
+---
+---static_assert(sizeof(FireSingleBulletArgs) == 0xA0, "incorrect FireSingleBulletArgs size");
 ---@return any
 function FireSingleBullet() end
 
@@ -730,6 +754,29 @@ function GetModelDimensions(modelHash) end
 function GetNextWeatherTypeHashName() end
 
 ---**`MISC` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x970339EFA4FDE518)  
+---Returns the number of bullets that just impacted the entity.
+---Research notes this does not appear to work for arrows or throwable projectiles.
+---@param entity integer
+---@param p1 boolean
+---@param p2 boolean
+---@return integer
+function GetNumberOfBulletsImpactedEntity(entity, p1, p2) end
+
+---**`MISC` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDC416CA762BC4F43)  
+---Returns the number of bullets in an area.
+---Research notes this does not appear to work for arrows or throwable projectiles.
+---@param x number
+---@param y number
+---@param z number
+---@param radius number
+---@param p4 boolean
+---@param p5 boolean
+---@return integer
+function GetNumberOfBulletsInArea(x, y, z, radius, p4, p5) end
+
+---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x40DC2907A9697EF7)  
 ---This native does not have an official description.
 ---@param stackSize integer
@@ -921,6 +968,16 @@ function GetWindDirection() end
 ---This native does not have an official description.
 ---@return number
 function GetWindSpeed() end
+
+---**`MISC` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7A76104CC2CC69E8)  
+---Returns true if the entity has just been impacted by a bullet.
+---Research notes this bullet-impact group does not appear to work with arrows or throwable projectiles.
+---@param entity integer
+---@param p1 boolean
+---@param p2 boolean
+---@return boolean
+function HasBulletImpactedEntity(entity, p1, p2) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC153E5BCCF411814)  
@@ -1439,15 +1496,6 @@ function N_0x745808bb01cec6b9(p0) end
 function N_0x74aca66484cebaf0(p0) end
 
 ---**`MISC` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7A76104CC2CC69E8)  
----This native does not have an official description.
----@param entity integer
----@param p1 integer
----@param p2 integer
----@return any
-function N_0x7a76104cc2cc69e8(entity, p1, p2) end
-
----**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7CF96F1250EF3221)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1505,15 +1553,6 @@ function N_0x94fcadcf9f0c368e(p0) end
 ---@param p0 any
 ---@param p1 any
 function N_0x96282005c5c6801f(p0, p1) end
-
----**`MISC` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x970339EFA4FDE518)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@return any
-function N_0x970339efa4fde518(p0, p1, p2) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9A252AA23D7098F2)  
@@ -1634,18 +1673,6 @@ function N_0xdbda48ec456ed908() end
 ---Hardcoded to return one/true.
 ---@return any
 function N_0xdc057b86fc157031() end
-
----**`MISC` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDC416CA762BC4F43)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
----@param p5 any
----@return any
-function N_0xdc416ca762bc4f43(p0, p1, p2, p3, p4, p5) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDE2C3B74D2B3705C)  

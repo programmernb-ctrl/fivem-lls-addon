@@ -992,14 +992,6 @@ function N_0xc3742f1fdf0a6824() end
 function N_0xc3aebb276825a359(dictionary, shotName, duration) end
 
 ---**`CAMERA` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC3E9E5D4F413B773)  
----shakeName: REINFORCED_LASSO_STRUGGLE_SHAKE
----_RES*
----@param shakeName string
----@param intensity number
-function N_0xc3e9e5d4f413b773(shakeName, intensity) end
-
----**`CAMERA` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCF69EA05CD9C33C9)  
 ---This native does not have an official description.
 function N_0xcf69ea05cd9c33c9() end
@@ -1180,6 +1172,15 @@ function RequestLetterBoxNow(p0, p1) end
 ---@param p4 boolean
 ---@param p5 boolean
 function RequestLetterBoxOvertime(p0, p1, p2, p3, p4, p5) end
+
+---**`CAMERA` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC3E9E5D4F413B773)  
+---Starts or restarts a predefined gameplay camera shake by name and sets its intensity.
+---If the named shake is already active, the existing shake instance is restarted and its intensity is updated; otherwise the shake is created from camBaseShakeMetadata.
+---Observed script usage pairs this with _STOP_GAMEPLAY_CAM_SHAKING_WITH_NAME("REINFORCED_LASSO_STRUGGLE_SHAKE", false). Confirmed shakeName values include DRUNK_SHAKE, REINFORCED_LASSO_STRUGGLE_SHAKE, and HAND_SHAKE.
+---@param shakeName string
+---@param intensity number
+function RestartGameplayCamShakeWithName(shakeName, intensity) end
 
 ---**`CAMERA` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x87295BCA613800C8)  

@@ -226,6 +226,14 @@ function DeleteEntity_2() end
 function DetachEntity(entity, p1, collision) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x37CEB637BA3B1A47)  
+---Disables stair stepping behavior within the specified volume.
+---Entities can still move up stairs, but stepping animation and foot placement become irregular, causing them to skip steps or slide instead of properly stepping each stair.
+---Pair with _ENABLE_STAIRS_STEP_FOR_VOLUME to restore normal behavior.
+---@param volume integer
+function DisableStairsStepForVolume(volume) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x622B1980CBE13332)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -260,6 +268,13 @@ function DoesEntityHavePhysics(entity) end
 ---@param entity integer
 ---@return boolean
 function DoesThreadOwnThisEntity(entity) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEAB3D91D30A344F1)  
+---Re-enables normal stair stepping behavior within the specified volume.
+---Restores proper step-by-step movement and foot placement after _DISABLE_STAIRS_STEP_FOR_VOLUME.
+---@param volume integer
+function EnableStairsStepForVolume(volume) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x42718CC559BD7776)  
@@ -321,6 +336,14 @@ function FreezeEntityPosition(entity, toggle) end
 function GetAnimDuration(animDict, animName) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2A77EF9BEC8518F4)  
+---Returns the original animal/carcass entity from which a pelt entity was obtained.
+---Observed after skinning an animal: passing the created pelt entity returns the original animal entity. Returns 0 if no valid source entity exists.
+---@param entity integer
+---@return integer
+function GetCarcassFromPelt(entity) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x61914209C36EFDDB)  
 ---enum eCarriableState
 ---{
@@ -350,6 +373,14 @@ function GetCarriableEntityState(entity) end
 function GetCarriableFromEntity(entity) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6D58167F62238284)  
+---Returns the collision intensity currently registered on the specified entity.
+---Used after HAS_ENTITY_COLLIDED_WITH_ANYTHING to measure how strong the impact was. Higher values indicate a stronger collision/impact.
+---@param entity integer
+---@return number
+function GetCollisionIntensity(entity) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x886171A12F400B89)  
 ---This native does not have an official description.
 ---@param volume integer
@@ -369,6 +400,15 @@ function GetEntitiesInVolume(volume, itemSet, entityType) end
 ---@param p5 integer
 ---@return integer
 function GetEntitiesNearPoint(x, y, z, radius, itemSet, p5) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x120376C23F019C6C)  
+---Gets the albedo/material variant hash currently associated with the specified entity.
+---Writes the current albedo hash to albedoHash and returns whether the entity already has a valid albedo/material entry assigned.
+---If this returns false, scripts can fall back to resolving texture dictionaries/material data and applying a replacement.
+---@param entity integer
+---@return boolean, integer
+function GetEntityAlbedo(entity) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1BB501624FAF2BEA)  
@@ -438,6 +478,19 @@ function GetEntityCarryingFlag(entity, flagId) end
 ---@param entity integer
 ---@return boolean
 function GetEntityCollisionDisabled(entity) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDFC2B226D56D85F6)  
+---Returns a collision impact/intensity value between two entities.
+---
+---Notes:
+---- Observed usage treats values above roughly 500.0 as a hard hit that can trigger ragdoll behavior when one entity hits another.
+---- This is not a simple distance check; the value behaves more like impact force or collision strength.
+---- Useful for detecting hard hits between vehicles, peds, objects, etc.
+---@param entity1 integer
+---@param entity2 integer
+---@return number
+function GetEntityCollisionIntensity(entity1, entity2) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA86D5F069399F44D)  
@@ -652,6 +705,17 @@ function GetEntityVelocity(entity, p1) end
 function GetEntityWorldPositionOfDimensions(entity) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3AB3A77672F6473F)  
+---Returns the rotation/heading of a specific bone on an entity as a Vector3.
+---The exact meaning of p2 and p3 is not confirmed.
+---@param entity integer
+---@param boneIndex integer
+---@param p2 integer
+---@param p3 integer
+---@return vector3
+function GetHeadingOfEntityBone(entity, boneIndex, p2, p3) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9A100F1CF4546629)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -678,6 +742,14 @@ function GetIsCarriablePelt(entity) end
 ---@param entity integer
 ---@return boolean
 function GetIsPredator(entity) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAF72EC7E1B54539B)  
+---Returns the last entity that dealt damage to the specified entity.
+---Returns 0 if no valid attacker is found.
+---@param entity integer
+---@return integer
+function GetLastEntityToDamageEntity(entity) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x84CCF9A12942C83D)  
@@ -910,6 +982,21 @@ function HasEntityCollidedWithAnything(entity) end
 ---@param handle integer
 ---@return boolean
 function IsAnEntity(handle) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD4636C2EDB0DEA8A)  
+---Returns whether the model's map entity type is MAP_ENTITY_TYPE_GRASS_BATCH or MAP_ENTITY_TYPE_PROP_BATCH.
+---
+---Scripts use the result to choose how to hide a single model, since batched geometry is not removed through the normal model-hide path:
+---- TRUE: GRAPHICS::ADD_VEG_MODIFIER_SPHERE / REMOVE_VEG_MODIFIER_SPHERE
+---- FALSE: ENTITY::CREATE_MODEL_HIDE / CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS / REMOVE_MODEL_HIDE
+---
+---Not limited to foliage: many natural world models return TRUE (rocks, trees, bushes, grass, crops, branches, roots, logs, debris), as well as ambient vfx batches such as butterflies, dragonflies, and fireflies.
+---
+---Model list: https://pastebin.com/fi4ynTnk
+---@param model integer | string
+---@return boolean
+function IsBatchModel(model) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5AFFA9DDC87846F8)  
@@ -1225,6 +1312,14 @@ function IsMapEntityPinned(p0) end
 function IsTrackedEntityVisible(entity) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC2E71D7E0A7B4C89)  
+---Checks whether the entity's interior is currently loaded by the game engine.
+---Mainly used for train carriages. The game can unload distant carriage interiors as an optimization when the player is far away or not standing on the train.
+---@param entity integer
+---@return boolean
+function IsTrainInteriorLoaded(entity) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x002AAC783ED323ED)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1267,24 +1362,6 @@ function N_0x0db41d59e0f1502b(p0) end
 function N_0x0fd7d7c232876e72(p0) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x120376C23F019C6C)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@return any
-function N_0x120376c23f019c6c(p0, p1) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x16908E859C3AB698)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
-function N_0x16908e859c3ab698(p0, p1, p2, p3, p4) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x188736456D1DEDE6)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1296,20 +1373,6 @@ function N_0x188736456d1dede6(p0, p1) end
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x20FAEE47427A4497)  
 ---This native does not have an official description.
 function N_0x20faee47427a4497() end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2A77EF9BEC8518F4)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0x2a77ef9bec8518f4(p0) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2D40BCBFE9305DEA)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x2d40bcbfe9305dea(p0, p1) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x350E9211074955AF)  
@@ -1334,12 +1397,6 @@ function N_0x371d179701d9c082(entity) end
 function N_0x37b01666bae8f7ef(entity) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x37CEB637BA3B1A47)  
----This native does not have an official description.
----@param p0 any
-function N_0x37ceb637ba3b1a47(p0) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x383F64263F946E45)  
 ---Used when checking if ped is in water
 ---@param entity integer
@@ -1351,16 +1408,6 @@ function N_0x37ceb637ba3b1a47(p0) end
 function N_0x383f64263f946e45(entity, p2, ped, p4, p5) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3AB3A77672F6473F)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@return vector3
-function N_0x3ab3a77672f6473f(p0, p1, p2, p3) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3EC28DA1FFAC9DDD)  
 ---Used in Script Function DUELING_DID_PLAYER_DISARM_OPPONENT
 ---@param entity1 integer
@@ -1369,19 +1416,6 @@ function N_0x3ab3a77672f6473f(p0, p1, p2, p3) end
 ---@param p3 any
 ---@return boolean
 function N_0x3ec28da1ffac9ddd(entity1, entity2, p2, p3) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3F08C6163A4AB1D6)  
----This native does not have an official description.
----@param p0 any
-function N_0x3f08c6163a4ab1d6(p0) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x56E0735D6273B227)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x56e0735d6273b227(p0, p1) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5744562E973E33CD)  
@@ -1417,20 +1451,6 @@ function N_0x582f73acfe969571(p0, p1, p2) end
 ---@param boneIndex integer
 ---@return vector3
 function N_0x5e214112806591ea(entity, boneIndex) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6C31B06E91518269)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x6c31b06e91518269(p0, p1) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6D58167F62238284)  
----This native does not have an official description.
----@param vehicle integer
----@return number
-function N_0x6d58167f62238284(vehicle) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7A49D40DE437BC8D)  
@@ -1493,41 +1513,11 @@ function N_0x978aa2323ed32209(p0, p1) end
 function N_0x9c6906ef8cb20c5f(entity) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA48E4801DEBDF7E4)  
----This native does not have an official description.
----@param entity integer
----@param p1 boolean
-function N_0xa48e4801debdf7e4(entity, p1) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA9E6D8F2DDFC4DB9)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
 function N_0xa9e6d8f2ddfc4db9(p0, p1) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAAACB74442C1BED3)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0xaaacb74442c1bed3(p0) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAF72EC7E1B54539B)  
----This native does not have an official description.
----@param entity integer
----@return integer
-function N_0xaf72ec7e1b54539b(entity) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAF7F3099B9FEB535)  
----SET_ENTITY_LO*
----@param entity integer
----@param p1 number
----@param p2 number
----@param p3 number
-function N_0xaf7f3099b9feb535(entity, p1, p2, p3) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB16C780C51E51E2B)  
@@ -1554,31 +1544,6 @@ function N_0xb38a29ccd5447783(p0, p1, p2) end
 ---@param p4 any
 ---@return any
 function N_0xba2a089e60ed1163(p0, p1, p2, p3, p4) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xBD94CECFB2D65119)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
----@param p5 any
-function N_0xbd94cecfb2d65119(p0, p1, p2, p3, p4, p5) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC0EDEF16D90661EE)  
----SET_ENTITY_A*
----@param entity integer
----@param p1 number
-function N_0xc0edef16d90661ee(entity, p1) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC2E71D7E0A7B4C89)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0xc2e71d7e0a7b4c89(p0) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC3ABCFBC7D74AFA5)  
@@ -1618,26 +1583,6 @@ function N_0xcdb682bb47c02f0a(entity, p1) end
 function N_0xd21c7418c590bb40(p0) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD45BB89B53FC0CFD)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
----@param p5 any
----@param p6 any
----@param p7 any
-function N_0xd45bb89b53fc0cfd(p0, p1, p2, p3, p4, p5, p6, p7) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD4636C2EDB0DEA8A)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0xd4636c2edb0dea8a(p0) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD46BF94C4C66FAB0)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1648,15 +1593,6 @@ function N_0xd4636c2edb0dea8a(p0) end
 function N_0xd46bf94c4c66fab0(p0, p1, p2, p3) end
 
 ---**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDD03FC2089AD093C)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
-function N_0xdd03fc2089ad093c(p0, p1, p2, p3) end
-
----**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDF8E49EA89A01DB1)  
 ---Hardcoded to return zero/false.
 ---@param p0 any
@@ -1664,14 +1600,6 @@ function N_0xdd03fc2089ad093c(p0, p1, p2, p3) end
 ---@param p2 any
 ---@return any
 function N_0xdf8e49ea89a01db1(p0, p1, p2) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDFC2B226D56D85F6)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@return number
-function N_0xdfc2b226d56d85f6(p0, p1) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE19035EB65AB2932)  
@@ -1706,12 +1634,6 @@ function N_0xe75eea8db59a9f39(p0, p1, p2, p3, p4, p5) end
 ---@param p0 any
 ---@param p1 any
 function N_0xe9e7a0bac7f57746(p0, p1) end
-
----**`ENTITY` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEAB3D91D30A344F1)  
----This native does not have an official description.
----@param p0 any
-function N_0xeab3d91d30a344f1(p0) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEF259AA1E097E0AD)  
@@ -1766,6 +1688,14 @@ function PauseEntityTracking(entity, pause) end
 function PinClosestMapEntity(modelHash, x, y, z, flags) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAAACB74442C1BED3)  
+---Pins the given entity on the map and returns the created map pin ID.
+---Related natives include PIN_CLOSEST_MAP_ENTITY, GET_PINNED_MAP_ENTITY, IS_MAP_ENTITY_PINNED, and _UNPIN_MAP_ENTITY.
+---@param entity integer
+---@return integer
+function PinMapEntity(entity) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9587913B9E772D29)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -1787,6 +1717,15 @@ function PlaceEntityOnGroundProperly(entity, p1) end
 ---@param bitset any
 ---@return boolean
 function PlayEntityAnim(entity, animName, animDict, p3, loop, stayInAnim, p6, delta, bitset) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6C31B06E91518269)  
+---Enables or disables preloading for an entity interior.
+---Used to force-load interiors for train carriages that the engine disabled due to distance-based optimization.
+---This does not affect entities whose interiors are already managed by the engine because they are close to the player.
+---@param entity integer
+---@param toggle boolean
+function PreloadEntityInterior(entity, toggle) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x553FA683F2BCD814)  
@@ -1833,6 +1772,18 @@ function RemoveModelSwap(x, y, z, radius, originalModel, newModel, p6) end
 function RequestEntityLootList(mount, visiblelootslotrequestType, flag, p4, p5) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3F08C6163A4AB1D6)  
+---Enables visibility tracking for the specified entity.
+---
+---Observed behavior:
+---- For peds, PED::_IS_PED_VISIBILITY_TRACKED can return true after this is called.
+---- For vehicles, IS_VEHICLE_VISIBLE returns true in the tracked/visible-state context observed from scripts.
+---
+---Commonly called right after creating or spawning an entity.
+---@param entity integer
+function RequestEntityVisibilityTracking(entity) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x744B9EF44779D9AB)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -1855,6 +1806,30 @@ function ScriptOverrideEntityLootTablePermanent(entity, lootTable) end
 function SearchBuildingPoolForEntityWithThisModel(modelHash) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDD03FC2089AD093C)  
+---Sets the texture variant used by an animal pelt entity.
+---Observed usage calls this on a pelt entity after the required TXD resources are streamed.
+---peltAsset identifies the base pelt asset, such as joaat("PROVISION_WOLF_FUR"), while albedoHash appears to select the visual texture/albedo variant.
+---@param entity integer
+---@param peltAsset integer | string
+---@param albedoHash integer | string
+---@param p3 integer
+function SetAnimalPeltTexture(entity, peltAsset, albedoHash, p3) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xBD94CECFB2D65119)  
+---Configures automatic pickup behavior for a carriable entity.
+---Typically used after TASK_CARRIABLE.
+---It enables auto-pickup behavior with controls for pickup animation, pickup range, and whether the pickup prompt is enabled.
+---@param entity integer
+---@param noPickupAnim boolean
+---@param autoPickupRange number
+---@param p3 number
+---@param p4 number
+---@param enablePickupPrompt boolean
+function SetAutoPickup(entity, noPickupAnim, autoPickupRange, p3, p4, enablePickupPrompt) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x80646744FA88F9D7)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -1867,6 +1842,15 @@ function SetCanAutoVaultOnEntity(entity, toggle) end
 ---@param entity integer
 ---@param toggle boolean
 function SetCanClimbOnEntity(entity, toggle) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA48E4801DEBDF7E4)  
+---Enables or disables the pickup light effect for carriable/interactable entities.
+---Unlike SET_PICKUP_LIGHT, this does not apply a generic light effect to all objects.
+---It highlights entities that can be interacted with in a pickup context and has no visible effect if the entity is not carriable or interactable.
+---@param entity integer
+---@param toggle boolean
+function SetCarriablePickupLight(entity, toggle) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0DF7692B1D9E7BA7)  
@@ -1883,6 +1867,14 @@ function SetEntityAlpha(entity, alphaLevel, skin) end
 ---@param entity integer
 ---@param toggle boolean
 function SetEntityAlwaysPrerender(entity, toggle) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC0EDEF16D90661EE)  
+---Sets an entity animation age/alpha value.
+---Observed in scripts with torch weapon entities. alpha controls the animation age where 0.0 is the start and 1.0 is the end.
+---@param entity integer
+---@param alpha number
+function SetEntityAnimAge(entity, alpha) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x11CDABDC7783B2BC)  
@@ -1916,6 +1908,17 @@ function SetEntityAsMissionEntity(entity, scriptHostObject, grabFromOtherScript)
 ---Entities marked as no longer needed, will be deleted as the engine sees fit.
 ---@param entity integer
 function SetEntityAsNoLongerNeeded(entity) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x16908E859C3AB698)  
+---Applies and updates the positional offset of an entity relative to the entity it is attached to, while also controlling whether the offset is interpreted horizontally.
+---Typically used after ATTACH_ENTITY_TO_ENTITY.
+---@param entity integer
+---@param horizontalMode boolean
+---@param x number
+---@param y number
+---@param z number
+function SetEntityAttachedOffset(entity, horizontalMode, x, y, z) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0D06D522B90E861F)  
@@ -2047,6 +2050,20 @@ function SetEntityCoordsNoOffset(entity, xPos, yPos, zPos, xAxis, yAxis, zAxis) 
 function SetEntityCustomPickupRadius(entity, radius) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x56E0735D6273B227)  
+---Disables or re-enables the visible fire/flame effect on a burning entity.
+---
+---Notes:
+---- Only affects the visible fire effect.
+---- Does not extinguish the fire itself.
+---- Does not affect the light emitted by the fire.
+---- The entity may still technically remain on fire while the flame effect is hidden.
+---- Often used with OBJECT::_SET_OBJECT_BURN_OPACITY(entity, 0.0f) to further suppress burn visuals.
+---@param entity integer
+---@param toggle boolean
+function SetEntityDisableFire(entity, toggle) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFBFC4473F66CE344)  
 ---This native does not have an official description.
 ---@param entity integer
@@ -2105,10 +2122,19 @@ function SetEntityIsTargetPriority(entity, p1, p2) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEBDC12861D079ABA)  
----This native does not have an official description.
+---Forces entity lights to stay enabled regardless of environmental conditions such as day/night cycle.
+---Despite the known dump name, this acts as an always-enabled override rather than a simple light toggle. Pass false to return lights to default behavior. Related to _SET_ENTITY_LIGHTS_OFF.
 ---@param entity integer
----@param enabled boolean
-function SetEntityLightsEnabled(entity, enabled) end
+---@param toggle boolean
+function SetEntityLightsEnabled(entity, toggle) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2D40BCBFE9305DEA)  
+---Controls a forced lights-off state for entities with built-in light sources.
+---This does not enable lights; it overrides the light state by forcing them off. Pass false to remove the forced-off override.
+---@param entity integer
+---@param toggle boolean
+function SetEntityLightsOff(entity, toggle) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9B9EE31AED48072E)  
@@ -2116,6 +2142,16 @@ function SetEntityLightsEnabled(entity, enabled) end
 ---@param entity integer
 ---@param toggle boolean
 function SetEntityLoadCollisionFlag(entity, toggle) end
+
+---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAF7F3099B9FEB535)  
+---Sets an offset for the entity's lock-on/target focus point.
+---This does not move the entity itself. It shifts the point used by targeting or camera focus when the entity is selected as a target.
+---@param entity integer
+---@param offsetX number
+---@param offsetY number
+---@param offsetZ number
+function SetEntityLockonPointOffset(entity, offsetX, offsetY, offsetZ) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5FB407F0A7C877BF)  
@@ -2213,6 +2249,20 @@ function SetEntityRequiresMoreExpensiveRiverCheck(entity, toggle) end
 function SetEntityRotation(entity, pitch, roll, yaw, rotationOrder, p5) end
 
 ---**`ENTITY` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD45BB89B53FC0CFD)  
+---Sets the entity rotation so it is parallel to the direction defined by two world coordinates, without moving the entity.
+---This does not make the entity face either coordinate directly; it aligns the entity with the line direction between the two points. Observed usage passes p7 = 1.
+---@param entity integer
+---@param x1 number
+---@param y1 number
+---@param z1 number
+---@param x2 number
+---@param y2 number
+---@param z2 number
+---@param p7 integer
+function SetEntityRotationParallelToLine(entity, x1, y1, z1, x2, y2, z2, p7) end
+
+---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x740CB4F3F602C9F4)  
 ---Old name: _SET_ENTITY_CLEANUP_BY_ENGINE
 ---@param entity integer
@@ -2283,9 +2333,12 @@ function StopEntityAnim(entity, animation, animGroup, p3) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD2B9C78537ED5759)  
----This native does not have an official description.
----@param entity integer
-function UnpinMapEntity(entity) end
+---Removes/unpins a map pin using its pin ID.
+---
+---Earlier documentation incorrectly listed this parameter as an Entity.
+---Based on the observed pin workflow, this operates on the pin handle/ID returned by _PIN_MAP_ENTITY, not directly on the entity.
+---@param pinId integer
+function UnpinMapEntity(pinId) end
 
 ---**`ENTITY` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3546FAB293FF2981)  

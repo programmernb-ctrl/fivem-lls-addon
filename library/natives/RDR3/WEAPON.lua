@@ -257,7 +257,8 @@ function GetAmmoInPedWeapon(ped, weaponHash) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4823F13A21F51964)  
----Return total ammo in ped weapon from its guid, or false if 0
+---Returns the full amount of ammo the ped has for the weapon identified by itemGuid.
+---Use INVENTORY_GET_GUID_FROM_ITEMID to obtain the weapon GUID.
 ---Example: https://pastebin.com/u2Hcah3C
 ---@param ped integer
 ---@return integer, any
@@ -987,6 +988,14 @@ function IsAmmoValid(ammoHash) end
 function IsPedArmed(ped, flags) end
 
 ---**`WEAPON` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x486C96A0DCD2BC92)  
+---Returns true if the ped is carrying a backup weapon at the specified attach point. Use GET_PED_BACKUP_WEAPON to get the weapon hash.
+---@param ped integer
+---@param attachPoint integer
+---@return boolean
+function IsPedCarryingBackupWeapon(ped, attachPoint) end
+
+---**`WEAPON` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF29A186ED428B552)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -1271,14 +1280,6 @@ function N_0x457b16951ad77c1b(p0) end
 ---@param ped integer
 ---@param toggle boolean
 function N_0x45e57fdd531c9477(ped, toggle) end
-
----**`WEAPON` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x486C96A0DCD2BC92)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@return any
-function N_0x486c96a0dcd2bc92(p0, p1) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x63B83A526329AFBC)  

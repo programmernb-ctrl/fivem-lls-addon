@@ -494,11 +494,6 @@ function N_0xda7fdeff4de86839() end
 function N_0xdabfe48ba0d457aa() end
 
 ---**`STREAMING` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDEEE1F265B7ECEF5)  
----This native does not have an official description.
-function N_0xdeee1f265b7ecef5() end
-
----**`STREAMING` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE5B76E5B56CD77DD)  
 ---This native does not have an official description.
 ---@return any
@@ -526,6 +521,11 @@ function N_0xf11d7cb962fcd747(p0) end
 ---This native does not have an official description.
 ---@param srl string
 function PrefetchSrl(srl) end
+
+---**`STREAMING` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDEEE1F265B7ECEF5)  
+---Removes/unloads all currently active IPLs.
+function RemoveAllIpls() end
 
 ---**`STREAMING` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4763145053A33D46)  

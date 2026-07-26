@@ -47,6 +47,19 @@ function BreakAllObjectFragmentBones(object) end
 function BreakObjectFragmentChild(object, p1, p2) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0943113E02322164)  
+---Checks whether a specific door-related action/state flag is active for the given door object.
+---
+---Observed flags:
+---- 32: true while the door is being kicked
+---- 23: true if the door was previously opened by kicking
+---- 8: true when attempting to open the door while it is locked
+---@param doorObject integer
+---@param flag integer
+---@return boolean
+function CheckDoorActionFlag(doorObject, flag) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5EAAD83F8CFB4575)  
 ---Old name: _GET_PICKUP_HASH
 ---@param pickupHash integer | string
@@ -165,6 +178,15 @@ function CreatePortablePickup(pickupHash, x, y, z, placeOnGround, modelHash) end
 function DamageBoneOnProp(object, bone) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAAACF33CBF9B990A)  
+---Damages or breaks a specific predefined fragment/section of an object.
+---The index selects one of the object's internal fracture sections. Different index values cause different fragments to detach or break.
+---Pair with _GET_OBJECT_FRAGMENT_COUNT to determine the valid index range.
+---@param object integer
+---@param index integer
+function DamageObjectFragmentByIndex(object, index) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x931914268722C263)  
 ---Deletes the specified object, then sets the handle pointed to by the pointer to NULL.
 ---@param object integer
@@ -227,6 +249,27 @@ function DoesRayfireMapObjectExist(object) end
 function DoorSystemChangeScriptOwner(doorHash) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6E2AA80BB0C03728)  
+---Checks whether a specific door action/state flag is active for the given door hash.
+---Door-system-hash equivalent of _CHECK_DOOR_ACTION_FLAG.
+---
+---Observed flags:
+---- 32: true while the door is being kicked
+---- 23: true after the door has been opened by kicking
+---- 8: true when trying to open a locked door
+---@param doorHash integer | string
+---@param flag integer
+---@return boolean
+function DoorSystemCheckActionFlag(doorHash, flag) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5230BF34EB0EC645)  
+---Clears the stored player ID for a door that was force-opened via physical interaction such as kicking or shoulder bashing.
+---Resets the value returned by _DOOR_SYSTEM_GET_FORCED_OPEN_PLAYER.
+---@param doorHash integer | string
+function DoorSystemClearForcedOpenPlayer(doorHash) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x276AAF0F1C7F2494)  
 ---This native does not have an official description.
 ---@param doorHash integer | string
@@ -246,6 +289,15 @@ function DoorSystemGetAutomaticRate(doorHash) end
 ---@param doorHash integer | string
 ---@return integer
 function DoorSystemGetDoorState(doorHash) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEBA314768FB35D58)  
+---Returns the player who forced the specified door open using a physical interaction such as kicking or shoulder bashing.
+---Returns 255 if no valid player is associated or the door was not force-opened.
+---Only works for player-driven forced interactions on door-system registered doors; normal door opening and NPC interactions do not populate this value.
+---@param doorHash integer | string
+---@return integer
+function DoorSystemGetForcedOpenPlayer(doorHash) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x65499865FCA6E5EC)  
@@ -308,6 +360,22 @@ function DoorSystemSetDoorState(doorHash, state) end
 function DoorSystemSetOpenRatio(doorHash, ajar, forceUpdate) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB3B1546D23DF8DE1)  
+---Applies an impulse to a door, causing it to swing open with animation.
+---
+---Notes:
+---- Requires DOOR_SYSTEM_SET_DOOR_STATE(doorHash, 0) beforehand.
+---- If the door is locked, the impulse is ignored.
+---- dirX/dirY/dirZ are normalized internally and do not appear to control force or speed.
+---- reverseDirection inverts the opening direction, useful for double doors swinging apart.
+---@param doorHash integer | string
+---@param dirX number
+---@param dirY number
+---@param dirZ number
+---@param reverseDirection boolean
+function DoorSystemSwingOpen(doorHash, dirX, dirY, dirZ, reverseDirection) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF9C1681347C8BD15)  
 ---This native does not have an official description.
 ---@param object integer
@@ -343,11 +411,27 @@ function GetAmmoTypeFromPickupType(pickupHash) end
 function GetClosestObjectOfType(x, y, z, radius, modelHash, missionScriptObject, scriptHostObject, networkObject) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4D8611DFE1126478)  
+---Returns whether the specified door has the locked-door knocking interaction enabled.
+---Getter counterpart of _SET_DOOR_KNOCKING_WHEN_LOCKED.
+---@param doorHash integer | string
+---@return boolean
+function GetDoorKnockingWhenLocked(doorHash) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFA3B61EC249B4674)  
 ---This native does not have an official description.
 ---@param object integer
 ---@return number
 function GetLightIntensityFromObject(object) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x58DE624FA7FB0E7F)  
+---Returns the number of breakable fragments/indexed sections defined for the specified object.
+---Objects without fracture data typically return 0. The returned count corresponds to the valid index range used by _DAMAGE_OBJECT_FRAGMENT_BY_INDEX.
+---@param object integer
+---@return integer
+function GetObjectFragmentCount(object) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB6FBFD079B8D0596)  
@@ -511,6 +595,15 @@ function IsObjectAPortablePickup(object) end
 function IsObjectVisible(object) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9F52AD67D1A91BAD)  
+---Returns whether the pickup object is pickable for the specified team.
+---Observed with portable pickups: after SET_TEAM_PICKUP_OBJECT disables pickup for team 1, this returns false for team 1 while remaining true for another team.
+---@param object integer
+---@param teamId integer
+---@return boolean
+function IsPickupPickableForTeam(object, teamId) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x007BD043587F7C82)  
 ---This native does not have an official description.
 ---@param pickupHash integer | string
@@ -547,14 +640,6 @@ function MakeItemCarriable(object) end
 ---@param p0 any
 ---@return any
 function N_0x08c5825a2932ea7b(p0) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0943113E02322164)  
----Params: p1 = 23 in R* Scripts
----@param object integer
----@param p1 integer
----@return any
-function N_0x0943113e02322164(object, p1) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0C0A373D181BF900)  
@@ -647,31 +732,11 @@ function N_0x491439aef410a2fc(p0) end
 function N_0x4ae07eba3462c5d5(p0, p1) end
 
 ---**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4D8611DFE1126478)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0x4d8611dfe1126478(p0) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5230BF34EB0EC645)  
----This native does not have an official description.
----@param p0 any
-function N_0x5230bf34eb0ec645(p0) end
-
----**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x57C242543B7B8FB9)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
 function N_0x57c242543b7b8fb9(p0, p1) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x58DE624FA7FB0E7F)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0x58de624fa7fb0e7f(p0) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x614D0B4533F842D3)  
@@ -686,14 +751,6 @@ function N_0x614d0b4533f842d3(p0) end
 ---@param p0 any
 ---@param p1 any
 function N_0x6579860a5558524a(p0, p1) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6E2AA80BB0C03728)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@return any
-function N_0x6e2aa80bb0c03728(p0, p1) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7D4411D6736CD295)  
@@ -711,39 +768,10 @@ function N_0x7d4411d6736cd295(p0, p1) end
 function N_0x7f458b543006c8fe(p0, p1) end
 
 ---**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7FCD49388BC9B775)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x7fcd49388bc9b775(p0, p1) end
-
----**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9A74A9CADFA8A598)  
 ---This native does not have an official description.
 ---@param p0 any
 function N_0x9a74a9cadfa8a598(p0) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9F52AD67D1A91BAD)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@return any
-function N_0x9f52ad67d1a91bad(p0, p1) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA93F925F1942E434)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xa93f925f1942e434(p0, p1) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAAACF33CBF9B990A)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xaaacf33cbf9b990a(p0, p1) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xACD4F9831DFAD7F5)  
@@ -751,23 +779,6 @@ function N_0xaaacf33cbf9b990a(p0, p1) end
 ---@param p0 any
 ---@return any
 function N_0xacd4f9831dfad7f5(p0) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB3B1546D23DF8DE1)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
-function N_0xb3b1546d23df8de1(p0, p1, p2, p3, p4) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC07B91B996C1DE89)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xc07b91b996c1de89(p0, p1) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCBFBD38F2E0A263B)  
@@ -804,20 +815,6 @@ function N_0xde116ecffdd4b997(p0, p1) end
 ---@param p0 any
 ---@param p1 any
 function N_0xdfa1237f5228263f(p0, p1) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE157A8A336C7F04A)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xe157a8a336c7f04a(p0, p1) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEBA314768FB35D58)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0xeba314768fb35d58(p0) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF65EDE5D02A7A760)  
@@ -914,6 +911,24 @@ function SetAutoJumpableByHorse(object, p1) end
 ---@param p2 any
 ---@param p3 any
 function SetCustomTexturesOnObject(object, txdHash, p2, p3) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC07B91B996C1DE89)  
+---Enables or disables the Kick interaction prompt for a specific door.
+---When enabled, a locked door can show a kick prompt so the player can force it open.
+---If the door is already unlocked, the kick prompt typically will not appear regardless of this setting.
+---@param doorHash integer | string
+---@param toggle boolean
+function SetDoorKickPromptEnabled(doorHash, toggle) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA93F925F1942E434)  
+---Changes the interaction behavior for a locked door.
+---When enabled, interacting with a locked door makes the character knock/tap instead of trying the handle.
+---This does not unlock or open the door and only changes the locked-door interaction behavior/animation.
+---@param doorHash integer | string
+---@param toggle boolean
+function SetDoorKnockingWhenLocked(doorHash, toggle) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF538081986E49E9D)  
@@ -1042,6 +1057,28 @@ function SetObjectInteractionPreset(object, presetFlags) end
 ---@param object integer
 ---@param kickable boolean
 function SetObjectKickable(object, kickable) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7FCD49388BC9B775)  
+---Enables or disables light emission for a dropped lantern object.
+---Primarily used on lantern weapon entities after they have been dropped.
+---Has no effect while the lantern is equipped/held by a ped.
+---The toggle behaves as a disable-light flag: true turns the lantern light off, false leaves it on.
+---@param object integer
+---@param toggle boolean
+function SetObjectLanternLightDisabled(object, toggle) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE157A8A336C7F04A)  
+---Sets whether the specified object can be marked while Dead Eye is active.
+---
+---When enabled, the object becomes a valid Dead Eye mark target.
+---When disabled, Dead Eye can still be activated normally, but this object will not accept mark placement.
+---
+---More specific than general targetability such as SET_OBJECT_TARGETTABLE.
+---@param object integer
+---@param toggle boolean
+function SetObjectMarkableInDeadeye(object, toggle) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF6DF6E90DE7DF90F)  

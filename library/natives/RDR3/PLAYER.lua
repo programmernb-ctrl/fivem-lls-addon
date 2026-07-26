@@ -507,6 +507,22 @@ function GetPlayerDeadEye(player) end
 function GetPlayerDeadEyeMeterLevel(player, p1) end
 
 ---**`PLAYER` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7AE93C45EC14A166)  
+---Returns true if any entity have been found closest to where the player is aiming at (like 5m max far). Seems to only work on human peds
+---
+---Parameters:
+---- entity: Entity* - Pointer of closest entity.
+---
+---Returns:
+---- success: bool - True if entity found, false otherwise.
+---
+---Example video:
+---- https://imgur.com/a/JiqTmYl
+---@param player integer
+---@return boolean, integer
+function GetPlayerFreeAimClosestEntity(player) end
+
+---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9BAB31815159ABCF)  
 ---Returns the group ID the player is member of.
 ---@param player integer
@@ -789,10 +805,11 @@ function GetWantedLevelMultiplier() end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x80B00EB26D9521C7)  
----This native does not have an official description.
----@param p0 integer
+---Returns the radius for a wanted level, likely used for wanted blip/search volumes.
+---Observed values: level 0 = 60.0, level 1 = 75.0, level 2 = 90.0, level 5 = 200.0.
+---@param wantedLevel integer
 ---@return number
-function GetWantedLevelRadius(p0) end
+function GetWantedLevelRadius(wantedLevel) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1B1A3B358F7D8F07)  
@@ -1295,12 +1312,6 @@ function N_0x325434c68358d282(toggle) end
 function N_0x35a33783ec3c3448(p0) end
 
 ---**`PLAYER` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x39D8D7082BC34B72)  
----This native does not have an official description.
----@param p0 any
-function N_0x39d8d7082bc34b72(p0) end
-
----**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3A8611BD7BDE84F7)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1533,14 +1544,6 @@ function N_0x77b0b6d17a3ac9aa(p0, p1) end
 ---This native does not have an official description.
 ---@param p0 any
 function N_0x77e83c315a3b31ca(p0) end
-
----**`PLAYER` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7AE93C45EC14A166)  
----Only used in script function PROCESS_PED_INTERRUPT_DIALOGUE
----_GET_PLAYER_*
----@param player integer
----@return boolean, integer
-function N_0x7ae93c45ec14a166(player) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x818241B3EDA84191)  
@@ -2945,6 +2948,13 @@ function SetSwimMultiplierForPlayer(player, multiplier) end
 ---@param staminaCore integer
 ---@param deadeyeCore integer
 function SetUsedItemEffect(health, stamina, deadeye, healthCore, staminaCore, deadeyeCore) end
+
+---**`PLAYER` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x39D8D7082BC34B72)  
+---Sets the current player's wanted evasion cooldown timer.
+---Observed values: 10000 = short cooldown, 35000 = long cooldown. The wanted UI only exposes short/long states and must be cleared manually after the cooldown ends.
+---@param ms integer
+function SetWantedCooldown(ms) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD7FA719CB54866C2)  

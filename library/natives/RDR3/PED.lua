@@ -212,7 +212,7 @@ function CanPedBeMounted(ped) end
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0EA9EACBA3B01601)  
 ---Returns true if `listener` can hear `source`.
 ---If `includeNoiseBoost` is true, the source's noise radius is applied (easier to hear).
----It treats the source as louder—its current noise expands the effective hearing range (by subtracting noiseRadius² from dist²), while false uses the baseline distance-only check (stealth).
+---It treats the source as louder. Its current noise expands the effective hearing range (by subtracting noiseRadius² from dist²), while false uses the baseline distance-only check (stealth).
 ---@param source integer
 ---@param listener integer
 ---@param includeNoiseBoost boolean
@@ -486,6 +486,18 @@ function ComputeSatchelItemForPedDamage(p0, pedAttached, damageCleanliness) end
 ---@param speed number
 ---@return number
 function ComputeSpeedForPedMoveBlendRatio(ped, speed) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF4860514AD354226)  
+---Counts how many peds are aware of a shocking event within a radius.
+---The eventHandle is from ADD_SHOCKING_EVENT_FOR_ENTITY. The entities output collection is capped at 15 in observed code and is used to drive reactions/tasks for the affected peds.
+---@param shockingEvent integer
+---@param x number
+---@param y number
+---@param z number
+---@param radius number
+---@return integer, any
+function CountPedsAwareOfEvent(shockingEvent, x, y, z, radius) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5407B7288D0478B7)  
@@ -1455,6 +1467,13 @@ function GetPedCombatAttribute(ped, attributeIndex) end
 function GetPedCombatMovement(ped) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFFDE295662405B25)  
+---Gets the ped combat speed enum. See _SET_PED_COMBAT_SPEED for CCombatData__Speed values.
+---@param ped integer
+---@return integer
+function GetPedCombatSpeed(ped) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCCB97B51893C662F)  
 ---Returns category hash that each ped component has. Hash examples: MASKS, HATS, HEADS, HORSE_MANES
 ---@param ped integer
@@ -1598,6 +1617,13 @@ function GetPedHasInteractedWithPlayer(targetPed, player, flag, durationMs) end
 ---@param ms integer
 ---@return boolean
 function GetPedHasSimplePlayerMemoryChanged(ped, memoryType, ms) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x900CA00CE703E1E2)  
+---Returns the hearing range of a ped. Counterpart to SET_PED_HEARING_RANGE.
+---@param ped integer
+---@return number
+function GetPedHearingRange(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1D491CCF7211FB74)  
@@ -1847,6 +1873,13 @@ function GetPedRemainingRevivalTime(ped, normalized) end
 ---@param flagId integer
 ---@return boolean
 function GetPedResetFlag(ped, flagId) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2BA9D7BF629F920C)  
+---Returns the seeing range of a ped. Counterpart to SET_PED_SEEING_RANGE.
+---@param ped integer
+---@return number
+function GetPedSeeingRange(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7BE607DAFF382FD2)  
@@ -2235,6 +2268,14 @@ function HasPedBeenShovedRecently(ped, ms) end
 function HasPedEmotionalPresetLoaded(ped, name) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFA8C10DCE0706D43)  
+---Checks whether the specified ped has completed a door knocking interaction.
+---Typically used with _SET_DOOR_KNOCKING_WHEN_LOCKED. Returns true after the knocking interaction/animation has completed, not while it is still playing. Does not detect normal door-handle interaction.
+---@param ped integer
+---@return boolean
+function HasPedKnockedOnDoor(ped) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB7DBB2986B87E230)  
 ---True if the ped fired a weapon within the last `seconds` (seconds -> compared in ms internally). Returns false if no recent shot is recorded.
 ---@param ped integer
@@ -2249,6 +2290,13 @@ function HasPedShotRecently(ped, seconds) end
 ---@param limb integer
 ---@return boolean
 function HasPedTakenGoreDamage(ped, limb) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCAC43D060099EA72)  
+---Hides the visible reins/lead straps associated with the specified ped.
+---In practical use this is expected to be a horse ped, causing the hanging rein geometry to disappear.
+---@param ped integer
+function HidePedReins(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xBAE08F00021BFFB2)  
@@ -3569,14 +3617,6 @@ function N_0x29924eb8ee9db926(ped, p1) end
 function N_0x29f3539189d3e277(p0, p1) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2BA9D7BF629F920C)  
----Used in Script Function CHECK_IS_PLAYER_SEEN
----_GET_PED_*
----@param ped integer
----@return number
-function N_0x2ba9d7bf629f920c(ped) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2D976DBDC731DF80)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -4295,13 +4335,6 @@ function N_0x7f090958ae95b61b(ped, p1) end
 function N_0x8101ba1c0b462412(ped, ropeId) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x815C0074A1BC0D93)  
----_SET_PED_COMBAT_R - _SET_PED_C*
----@param ped integer
----@param p1 integer
-function N_0x815c0074a1bc0d93(ped, p1) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x82CB0F3F0C7785E5)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -4463,14 +4496,6 @@ function N_0x8cb2553c559102c1(ped, p1, p2) end
 ---This native does not have an official description.
 ---@param p0 any
 function N_0x8d9db115fba8e23d(p0) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x900CA00CE703E1E2)  
----Used in Script Function AGGRO_SHOULD_PED_HEAR_DEATH
----_GET_PED_*
----@param ped integer
----@return number
-function N_0x900ca00ce703e1e2(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9078FB0557364099)  
@@ -4916,16 +4941,6 @@ function N_0xbf567df2bef211a6(p0, p1) end
 function N_0xbfa6b7731c3baf02() end
 
 ---**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC17A94CC8FC3C61A)  
----_SET_PED_P* - _SET_PED_R*
----@param entity integer
----@param boneId integer
----@param p2 number
----@param p3 number
----@param p4 number
-function N_0xc17a94cc8fc3c61a(entity, boneId, p2, p3, p4) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC2722B252C79E641)  
 ---_FORCE_PED_*
 ---@param ped integer
@@ -4940,14 +4955,6 @@ function N_0xc2722b252c79e641(ped, p1, p2, p3) end
 ---@param p0 any
 ---@return any
 function N_0xc2ef407645beecdc(p0) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC48AF420371C7407)  
----_SET_PED_M*
----@param ped integer
----@param grapple integer | string
----@return any
-function N_0xc48af420371c7407(ped, grapple) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC5B78E41DCF8227C)  
@@ -5001,12 +5008,6 @@ function N_0xc99f104bdf8c7f5a(ped, p1) end
 ---@param p0 any
 ---@param p1 any
 function N_0xca95c156c14b2054(p0, p1) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCAC43D060099EA72)  
----This native does not have an official description.
----@param ped integer
-function N_0xcac43d060099ea72(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCB1A3864C524F784)  
@@ -5177,16 +5178,6 @@ function N_0xd8ceeed54c672b5d(p0, p1, p2, p3, p4, p5, p6) end
 ---@param p3 any
 ---@return any
 function N_0xd97bc27ac039f681(p0, p1, p2, p3) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDD9540E7B1C9714F)  
----This native does not have an official description.
----@param ped integer
----@param p1 integer | string
----@param r number
----@param g number
----@param b number
-function N_0xdd9540e7b1c9714f(ped, p1, r, g, b) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDDFAD4DEAA7FA362)  
@@ -5406,19 +5397,6 @@ function N_0xef371232bc6053e1(ped) end
 function N_0xf47d54b986f0a346(ped, danceIntensity) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF4860514AD354226)  
----Only used in SP Scripts
----Returns count / index
----_C*
----@param shockingEvent integer
----@param x number
----@param y number
----@param z number
----@param p4 number
----@return integer, integer
-function N_0xf4860514ad354226(shockingEvent, x, y, z, p4) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF634E2892220EF34)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -5493,13 +5471,6 @@ function N_0xfa0d206b489a6846(p0, p1, p2, p3, p4) end
 function N_0xfa742b82d093d848(p0, p1, p2) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFA8C10DCE0706D43)  
----_HAS_PED_*
----@param ped integer
----@return boolean
-function N_0xfa8c10dce0706d43(ped) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFC23348F0F4E245F)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -5529,20 +5500,6 @@ function N_0xfd8e853f0bc2e942(p0, p1) end
 ---@param ped integer
 ---@param p1 boolean
 function N_0xfea6126c34df2532(ped, p1) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFFA1594703ED27CA)  
----This native does not have an official description.
----@param ped integer
----@param p1 integer
-function N_0xffa1594703ed27ca(ped, p1) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFFDE295662405B25)  
----_GET_PED_COMBAT_M* - _GET_PED_C*
----@param ped integer
----@return integer
-function N_0xffde295662405b25(ped) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1E017404784AA6A3)  
@@ -6847,6 +6804,23 @@ function SetPedCombatMovement(ped, combatMovement) end
 function SetPedCombatRange(ped, range) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x815C0074A1BC0D93)  
+---Sets the ped combat speed enum. Get/set pair with _GET_PED_COMBAT_SPEED.
+---
+---enum CCombatData__Speed
+---{
+---	CS_Invalid = -1,
+---	CS_Default = 0,
+---	CS_Slow = 1,
+---	CS_Fast = 2,
+---	CS_Sprint = 3,
+---	CS_LastSpeed = 4,
+---};
+---@param ped integer
+---@param speed integer
+function SetPedCombatSpeed(ped, speed) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8ACC0506743A8A5C)  
 ---https://github.com/femga/rdr3_discoveries/tree/master/AI/COMBAT_STYLES
 ---Params: p2 is usually 1, sometimes 0 or 2
@@ -7305,6 +7279,18 @@ function SetPedLegIkMode(ped, mode) end
 function SetPedLights(ped, toggle) end
 
 ---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDD9540E7B1C9714F)  
+---Sets the RGB color for a specific volumetric VFX/particle node attached to a ped outfit or component.
+---Observed from RDO fm_mission_controller. The native only works if the component containing the VFX node is equipped.
+---It colors smoke/volumetrics and leaves core fire sprites untouched. Color values are normalized floats in the 0.0..1.0 range.
+---@param ped integer
+---@param vfxNodeHash integer | string
+---@param r number
+---@param g number
+---@param b number
+function SetPedLocalVfxColor(ped, vfxNodeHash, r, g, b) end
+
+---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDC2C5C242AAC342B)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -7338,6 +7324,16 @@ function SetPedMaxTimeInWater(ped, value) end
 ---@param ped integer
 ---@param value number
 function SetPedMaxTimeUnderwater(ped, value) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC48AF420371C7407)  
+---Requests a specific melee action, grapple move, or execution for the ped's next valid melee opportunity.
+---The actionHash is resolved from the internal AR_* action table, such as AR_GRAPPLE_EXECUTION or AR_GRAPPLE_FRONT_FROM_FRONT.
+---Returns false if the ped is invalid, not in a valid gameplay state, has no melee intelligence task, or the action hash is not registered.
+---@param ped integer
+---@param actionHash integer | string
+---@return boolean
+function SetPedMeleeAction(ped, actionHash) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6DB875AFC584FA32)  
@@ -7509,6 +7505,17 @@ function SetPedPromptNameFromGxtEntry_2(ped, gxtEntryHash) end
 ---@param ped integer
 ---@param quality integer
 function SetPedQuality(ped, quality) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC17A94CC8FC3C61A)  
+---Modifies the size/scale of the collision capsule or hitbox for a specific ped bone.
+---Default scale values are typically 1.0, 1.0, 1.0. Values below 1.0 shrink the collision boundary, while values above 1.0 enlarge it.
+---@param ped integer
+---@param boneId integer
+---@param scaleX number
+---@param scaleY number
+---@param scaleZ number
+function SetPedRagdollBoneScale(ped, boneId, scaleX, scaleY, scaleZ) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x01F6594B923B9251)  
@@ -7791,6 +7798,14 @@ function SetPedUseHorseMapCollision(ped, toggle) end
 ---@param p2 integer
 ---@param action string
 function SetPedUsingActionMode(ped, bActionModeEnabled, p2, action) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFFA1594703ED27CA)  
+---Sets a predefined variation preset for the ped's appearance.
+---Works on ambient/population peds, mp_male, mp_female, and animals. Does not work on story characters such as Dutch, Sadie, or Arthur; use _EQUIP_META_PED_OUTFIT_PRESET for those.
+---@param ped integer
+---@param variationIndex integer
+function SetPedVariationPreset(ped, variationIndex) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3B6405E8AB34A907)  

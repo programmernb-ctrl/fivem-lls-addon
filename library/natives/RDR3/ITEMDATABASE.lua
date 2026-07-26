@@ -14,15 +14,15 @@ function ItemdatabaseCanEquipItemOnCategory(key, category, slotId) end
 ---Returns collectionId to be used with 0x8750F69A720C2E41 (p0) and 0xCBB7B6EDFA933ADE (p0)
 ---struct ItemCollectionFilter
 ---{
----	Hash slotId;
----	Hash slotId2;
----	Hash tag;
----	Hash ciCategory;
----	Hash cost;
----	Hash unk5;
----	int flags;
----	Hash itemType;
----	Hash ciTag;
+---	alignas(8) Hash slotId;
+---	alignas(8) Hash slotId2;
+---	alignas(8) Hash tag;
+---	alignas(8) Hash ciCategory;
+---	alignas(8) Hash cost;
+---	alignas(8) Hash unk5;
+---	alignas(8) int  flags;
+---	alignas(8) Hash itemType;
+---	alignas(8) Hash ciTag;
 ---};
 ---@param comparisonType integer
 ---@return integer, any, integer
@@ -70,6 +70,22 @@ function ItemdatabaseFilloutAwardAcquireCost(award, costtype, index) end
 ---@param index integer
 ---@return boolean, integer
 function ItemdatabaseFilloutAwardItemInfo(award, index) end
+
+---**`ITEMDATABASE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8D029948CA29409B)  
+---Fills out unlock-flag data for an award entry.
+---
+---outData:
+---struct AwardUnlockFlag
+---{
+---	alignas(8) Hash item;
+---	alignas(8) int  p1;
+---	alignas(8) Hash unlockFlag; // e.g. UF_VISIBLE
+---};
+---@param award integer | string
+---@param index integer
+---@return boolean, any
+function ItemdatabaseFilloutAwardUnlockFlag(award, index) end
 
 ---**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB542632693D53408)  
@@ -137,11 +153,11 @@ function ItemdatabaseFilloutItemEffectIds(key) end
 ---Outputs item infos.
 ---struct ItemInfo
 ---{
----	Hash category;
----	Hash itemType;
----	Hash unk2;
----	Hash model;
----	Hash award;
+---	alignas(8) Hash category;
+---	alignas(8) Hash itemType;
+---	alignas(8) Hash unk2;
+---	alignas(8) Hash model;
+---	alignas(8) Hash award;
 ---};
 ---@param key integer | string
 ---@return boolean, any
@@ -260,11 +276,60 @@ function ItemdatabaseGetAwardInfo(award) end
 function ItemdatabaseGetAwardItemCount(award) end
 
 ---**`ITEMDATABASE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x48229CE0C7938237)  
+---Returns the count of unlock flags for an award.
+---@param award integer | string
+---@return integer
+function ItemdatabaseGetAwardUnlockFlagCount(award) end
+
+---**`ITEMDATABASE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3A0B667ABFF87F6E)  
+---Fills out acquire-cost data for a bundle entry.
+---Use index with _ITEMDATABASE_GET_BUNDLE_ACQUIRE_COSTS_COUNT.
+---
+---outData:
+---struct AcquireCost
+---{
+---	alignas(8) Hash cost;
+---	alignas(8) Any  p1;
+---	alignas(8) Hash costType;
+---	alignas(8) int  numCosts;
+---	alignas(8) int  p4;
+---	alignas(8) Any* costs; // array of Cost entries
+---};
+---
+---struct Cost
+---{
+---	alignas(8) Hash currency;
+---	alignas(8) int  amount;
+---};
+---@param bundle integer | string
+---@param index integer
+---@return boolean, any
+function ItemdatabaseGetBundleAcquireCost(bundle, index) end
+
+---**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA97EE5E4589FCF5A)  
 ---This native does not have an official description.
 ---@param bundle integer | string
 ---@return boolean, any
 function ItemdatabaseGetBundleAcquireCostModifiers(bundle) end
+
+---**`ITEMDATABASE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7A35A72A692BE9DB)  
+---Returns the count of acquire costs in a bundle.
+---@param bundle integer | string
+---@return integer
+function ItemdatabaseGetBundleAcquireCostsCount(bundle) end
+
+---**`ITEMDATABASE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x388088BFF3681189)  
+---Returns the number of currencies/cost entries available for a bundle and cost hash.
+---Use with _ITEMDATABASE_FILLOUT_BUNDLE; research notes that several docs call this parameter costtype, but scripts indicate it is the actual cost hash such as COST_GOLD or COST_CRAFTING_MP.
+---@param bundle integer | string
+---@param cost integer | string
+---@return integer
+function ItemdatabaseGetBundleAcquireCostsCountFromCost(bundle, cost) end
 
 ---**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x891A45960B6B768A)  
@@ -285,15 +350,24 @@ function ItemdatabaseGetBundleItemCount(bundleId) end
 ---Outputs bundle item info.
 ---struct BundleItemInfo
 ---{
----	Hash item;
----	Hash slotId;
----	int unk2;
----	int unk3;
+---	alignas(8) Hash item;
+---	alignas(8) Hash slotId;
+---	alignas(8) int  unk2;
+---	alignas(8) int  unk3;
 ---};
 ---@param bundleId integer
 ---@param index integer
 ---@return boolean, any, integer
 function ItemdatabaseGetBundleItemInfo(bundleId, index) end
+
+---**`ITEMDATABASE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAA29A5F13B2C20B2)  
+---Returns the pathset hash for the selected catalog item category, such as CI_CATEGORY_AMMO or CI_CATEGORY_CAMP_TENT.
+---p1 is observed as DEFAULT in Rockstar scripts.
+---@param catalogItemCategory integer | string
+---@param p1 integer | string
+---@return integer
+function ItemdatabaseGetCatalogItemCategoryPathset(catalogItemCategory, p1) end
 
 ---**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD389A2549C4EFB30)  
@@ -473,10 +547,10 @@ function ItemdatabaseGetShopLayoutMenuPageKey(layout, menu, index) end
 ---Outputs the layout page info at the selected index.
 ---struct LayoutPageInfo
 ---{
----	Hash pageKey;
----	Hash unk1;
----	BOOL unk2;
----	int numItems;
+---	alignas(8) Hash pageKey;
+---	alignas(8) Hash unk1;
+---	alignas(8) BOOL unk2;
+---	alignas(8) int  numItems;
 ---};
 ---@param layout integer | string
 ---@param index integer
@@ -607,30 +681,6 @@ function ItemdatabaseReleaseItemCollection(collectionId) end
 function N_0x17721003a66c72bf(shopType, key) end
 
 ---**`ITEMDATABASE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x388088BFF3681189)  
----This native does not have an official description.
----@param bundle integer | string
----@param costtype integer | string
----@return integer
-function N_0x388088bff3681189(bundle, costtype) end
-
----**`ITEMDATABASE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3A0B667ABFF87F6E)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@return boolean
-function N_0x3a0b667abff87f6e(p0, p1, p2) end
-
----**`ITEMDATABASE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x48229CE0C7938237)  
----_ITEMDATABASE_GET_(A)* - _ITEMDATABASE_GET_(B)*
----@param award integer | string
----@return integer
-function N_0x48229ce0c7938237(award) end
-
----**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x537A0555F62CA01A)  
 ---This native does not have an official description.
 ---@param key integer | string
@@ -647,35 +697,12 @@ function N_0x537a0555f62ca01a(key, p1) end
 function N_0x799fcd53358ed5fa(bundle, p1) end
 
 ---**`ITEMDATABASE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7A35A72A692BE9DB)  
----This native does not have an official description.
----@param p0 any
----@return integer
-function N_0x7a35a72a692be9db(p0) end
-
----**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8870895BA5ED9385)  
 ---This native does not have an official description.
 ---@param key integer | string
 ---@param tagType integer | string
 ---@return integer, any
 function N_0x8870895ba5ed9385(key, tagType) end
-
----**`ITEMDATABASE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8D029948CA29409B)  
----_ITEMDATABASE_FILLOUT_(A)* - _ITEMDATABASE_FILLOUT_(B)*
----@param award integer | string
----@param index integer
----@return boolean, any
-function N_0x8d029948ca29409b(award, index) end
-
----**`ITEMDATABASE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAA29A5F13B2C20B2)  
----Returns Pathset Hash
----@param p0 any
----@param p1 integer | string
----@return integer
-function N_0xaa29a5f13b2c20b2(p0, p1) end
 
 ---**`ITEMDATABASE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC4146375D8A0B374)  

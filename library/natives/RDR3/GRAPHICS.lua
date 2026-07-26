@@ -158,6 +158,16 @@ function AnimpostfxClearEffect(effectName) end
 function AnimpostfxGetStackhash(effectName) end
 
 ---**`GRAPHICS` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFBF161FCFEC8589E)  
+---Returns true if an AnimPostFX event has just been triggered, using an effect name string.
+---Same kind of event system as ANIMPOSTFX_HAS_EVENT_TRIGGERED_BY_STACKHASH, but keyed by effect name such as "ChapterTitle_IntroCh01".
+---@param effectName string
+---@param eventType integer
+---@param bPeekOnly boolean
+---@return boolean, boolean
+function AnimpostfxHasEventTriggered(effectName, eventType, bPeekOnly) end
+
+---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9AB192A9EF980EED)  
 ---This native does not have an official description.
 ---@param effectNameHash integer | string
@@ -900,13 +910,6 @@ function N_0x1c6306e5bc25c29c() end
 function N_0x1ff8731be1dfc0c0(p0, p1) end
 
 ---**`GRAPHICS` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x21F00E08CBB5F37B)  
----Params: component - used in odriscolls1 and sean1 R* SP Script: COMPONENT_BINOCULARS_SCOPE01
----Triggers the binocular scaleform
----@param component string
-function N_0x21f00e08cbb5f37b(component) end
-
----**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x26DD2FB0A88CC412)  
 ---effectName2, p2 and p3 are unused
 ---
@@ -1010,11 +1013,6 @@ function N_0x503941f65dba24ec(p0) end
 ---This native does not have an official description.
 ---@param p0 any
 function N_0x519928df02eb5101(p0) end
-
----**`GRAPHICS` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5AC6E0FA028369DE)  
----Closes the the binocular scaleform
-function N_0x5ac6e0fa028369de() end
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5C674EB487891F6B)  
@@ -1267,25 +1265,10 @@ function N_0xec3f7f24eeeb3ba3() end
 function N_0xf2f543d48f319a3a() end
 
 ---**`GRAPHICS` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF5793BB386E1FF9C)  
----This native does not have an official description.
----@param p0 any
-function N_0xf5793bb386e1ff9c(p0) end
-
----**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFB680A9B33D0EDBE)  
 ---_DISABLE_*
 ---@param p0 boolean
 function N_0xfb680a9b33d0edbe(p0) end
-
----**`GRAPHICS` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFBF161FCFEC8589E)  
----ANIMPOSTFX_*
----@param effectName string
----@param p1 integer
----@param p2 boolean
----@return boolean, boolean
-function N_0xfbf161fcfec8589e(effectName, p1, p2) end
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFC9B53C072F418E0)  
@@ -1435,6 +1418,12 @@ function ResetAdaptation(unk) end
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAF4D239B8903FCBE)  
 ---Used for script function RPG_GLOBAL_STATS__PRIVATE__DEACTIVATE_STAT_FLAG - Inspiration Aura unequip
 function ResetEntityAura() end
+
+---**`GRAPHICS` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5AC6E0FA028369DE)  
+---Clears/removes the 2D fullscreen mask overlay currently applied with _SET_MASK_OVERLAY.
+---Used during cleanup when the player puts away binoculars, exits a camera view, or when a screen fade/cutscene ends.
+function ResetMaskOverlay() end
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x274B3DABF7E72DEF)  
@@ -1595,6 +1584,15 @@ function SetLightsIntensityForEntity(entity, intensity) end
 function SetLightsTypeForEntity(entity, type) end
 
 ---**`GRAPHICS` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x21F00E08CBB5F37B)  
+---Applies a 2D fullscreen mask/overlay component to the screen.
+---Used in cutscenes or scripts when the player/ped looks through binoculars, scopes, or cameras.
+---Example component: COMPONENT_BINOCULARS_SCOPE01.
+---Clear with _RESET_MASK_OVERLAY.
+---@param maskName string
+function SetMaskOverlay(maskName) end
+
+---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3C61B52B00848C26)  
 ---Related to Campfires.
 ---p1: AMB_BONFIRE_MP, AMB_CAMPFIRE_LRG_MP
@@ -1723,6 +1721,17 @@ function SetPearlescentFxEnabled(object, toggle) end
 ---This native does not have an official description.
 ---@param p0 boolean
 function SetPhotoInPhotomodeStat(p0) end
+
+---**`GRAPHICS` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF5793BB386E1FF9C)  
+---Toggles an enhanced/high-quality ambient occlusion mode used in Photo Mode.
+---Called with 1 when photo mode's manual exposure/contrast adjustments become active (after the PauseMenuIn post-fx transition finishes), and called with 0 when photo mode is closed/torn down.
+---Stores the value into a global bool that appears to gate a higher quality AO pass while composing photos.
+---
+---Parameters:
+---- bEnabled: true to enable the enhanced AO pass, false to disable it.
+---@param bEnabled boolean
+function SetPhotoModeAoEnhanced(bEnabled) end
 
 ---**`GRAPHICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5CD6A2CCE5087161)  

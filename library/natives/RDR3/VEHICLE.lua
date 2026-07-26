@@ -52,6 +52,26 @@ function AreAnyVehicleWheelsDestroyed(vehicle) end
 function AttachDraftVehicleHarnessPed(mount, draft, harnessId) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x23F66C36F8E5EAAB)  
+---Attaches a chain from the balloon to the pilot hand bone.
+---Uses SKEL_R_Finger02 by default, or SKEL_L_Finger43 when attachToLeftHand is true.
+---@param balloon integer
+---@param attachToLeftHand boolean
+function BalloonAttachChainToPilot(balloon, attachToLeftHand) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x697DF68F3A761A50)  
+---Detaches the pilot hand chain from the balloon.
+---@param balloon integer
+function BalloonDetachChainFromPilot(balloon) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9D12796EF4BF9EA9)  
+---Instantly pops/destroys breakable lock objects attached to the vehicle and swings open the corresponding doors or compartments.
+---@param vehicle integer
+function BreakLocksOnVehicle(vehicle) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC372B6A88F6E4AD8)  
 ---Params: destroyingForce is usually 100f in R* Scripts
 ---Similar to 0xD4F5EFB55769D272, _A*
@@ -215,6 +235,22 @@ function DetachDraftVehicleHarnessPed(draft, ped) end
 ---_C* - _DEL*
 ---@param entity integer
 function DetachWagonEntityFromTrain(entity) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x877EA24EB1614495)  
+---Determines the interaction/storage state of a vehicle rear compartment or storage area.
+---Returns whether the query succeeded and writes a state value to outState.
+---
+---Observed states:
+---- 1 = compartment available / unopened
+---- 57 = vehicle has no valid compartment/storage
+---- 72 = compartment opened, resolved or depleted
+---
+---Used by wagons with rear storage and prison wagons with breakable locks.
+---@param vehicle integer
+---@param ped integer
+---@return boolean, any
+function DetermineVehicleCompartmentState(vehicle, ped) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x94B1E71B144356A5)  
@@ -863,6 +899,19 @@ function IsPlaybackGoingOnForVehicle(vehicle) end
 function IsPlaybackUsingAiGoingOnForVehicle(vehicle) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF05DFAF1ADFEF2CD)  
+---Returns whether the specified train config can be spawned at the given coordinates.
+---The engine snaps the coordinates to the nearest track and checks the requested direction, matching the direction parameter used by CREATE_MISSION_TRAIN.
+---@param trainConfig integer | string
+---@param x number
+---@param y number
+---@param z number
+---@param direction boolean
+---@param p5 boolean
+---@return boolean
+function IsPositionValidForTrain(trainConfig, x, y, z, direction, p5) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7892685BF6D9775E)  
 ---seatIndex: see CREATE_PED_INSIDE_VEHICLE
 ---@param vehicle integer
@@ -1005,6 +1054,14 @@ function IsVehicleStopped(vehicle) end
 function IsVehicleStuckTimerUp(vehicle, stuckType, ms) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x51C7694E140FAE43)  
+---Returns whether the vehicle is currently touching dense vegetation/foliage collision or physics materials such as bushes, reeds, or thick shrubs.
+---Observed behavior suggests this is driven by the vehicle's collision bounds or wheels interacting with vegetation.
+---@param vehicle integer
+---@return boolean
+function IsVehicleTouchingVegetation(vehicle) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x424910CD5DE8C246)  
 ---Requires a visibility tracker on the vehicle (TRACK_VEHICLE_VISIBILITY)
 ---@param vehicle integer
@@ -1076,13 +1133,6 @@ function N_0x04f0579dbdd32f34(vehicle) end
 function N_0x0516fae561276efc(trackIndex) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x06A09A6E0C6D2A84)  
----_SET_TRAIN_*
----@param train integer
----@param p1 boolean
-function N_0x06a09a6e0c6d2a84(train, p1) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0794199B25E499E1)  
 ---_SET_VEHICLE_S*
 ---@param wagon integer
@@ -1129,16 +1179,6 @@ function N_0x104d9a7b1c0d0783(vehicle, p1) end
 ---@param train integer
 ---@return integer
 function N_0x1180a2974d251b7b(train) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x12F6C6ED3EFF42DE)  
----Params: coords = GET_ENTITY_VELOCITY
----_SET_VELOCITY*
----@param vehicle integer
----@param x number
----@param y number
----@param z number
-function N_0x12f6c6ed3eff42de(vehicle, x, y, z) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x13EB275BF81636D1)  
@@ -1205,24 +1245,6 @@ function N_0x1a861f899ebbe17c(train, p1) end
 ---@param p0 any
 ---@return any
 function N_0x2045429505158d1a(p0) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2200AB13CBD10F4E)  
----This native does not have an official description.
----@param vehicle integer
----@param x number
----@param y number
----@param z number
----@param p4 boolean
----@param p5 number
-function N_0x2200ab13cbd10f4e(vehicle, x, y, z, p4, p5) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x23F66C36F8E5EAAB)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x23f66c36f8e5eaab(p0, p1) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x27E3F2B57209FA54)  
@@ -1356,13 +1378,6 @@ function N_0x4c05b42a8d937796() end
 function N_0x4c60c333f9cca2b6(vehicle, p1) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x51C7694E140FAE43)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0x51c7694e140fae43(p0) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5AADC7BBBB1BCEEB)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1401,24 +1416,11 @@ function N_0x6355602c02edc6df(entity, p1) end
 function N_0x6703872ec09bc158(p0, p1) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6835AFEA10E186F4)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x6835afea10e186f4(p0, p1) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x68830738A6BFB370)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
 function N_0x68830738a6bfb370(p0, p1) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x697DF68F3A761A50)  
----This native does not have an official description.
----@param p0 any
-function N_0x697df68f3a761a50(p0) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6B34BE961F639E21)  
@@ -1550,15 +1552,6 @@ function N_0x850ce59dec2028f3(vehicle, p1) end
 function N_0x873aaf600cc36dac(p0) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x877EA24EB1614495)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
----@param p2 any
----@return any
-function N_0x877ea24eb1614495(p0, p1, p2) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x87B974E54C71BA7B)  
 ---This native does not have an official description.
 ---@param vehicle integer
@@ -1594,25 +1587,12 @@ function N_0x9868c0d0134855f7(p0) end
 function N_0x98a7598c579ee871(p0, p1, p2) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9D12796EF4BF9EA9)  
----This native does not have an official description.
----@param p0 any
-function N_0x9d12796ef4bf9ea9(p0) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9E8711C81AA17876)  
 ---Forcing high LOD buoyancy for vehicle: p1 = false
 ---_SET_A*
 ---@param vehicle integer
 ---@param p1 boolean
 function N_0x9e8711c81aa17876(vehicle, p1) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA13028E22564A1BD)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xa13028e22564a1bd(p0, p1) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA230A5DDE12ED374)  
@@ -1655,15 +1635,6 @@ function N_0xae7e66a61e7c17a5(train, p1) end
 ---@param trackIndex integer
 ---@return boolean
 function N_0xb4241ad8f5aee9ed(trackIndex) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB42C87521D1BDD2F)  
----This native does not have an official description.
----@param vehicle integer
----@param x number
----@param y number
----@param z number
-function N_0xb42c87521d1bdd2f(vehicle, x, y, z) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB961DD799A837BD7)  
@@ -1862,13 +1833,6 @@ function N_0xe1c0f8781bf130c2(wagon, p1) end
 function N_0xe682002db1f30669(p0) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE6BD7DD3FD474415)  
----This native does not have an official description.
----@param train integer
----@param p1 boolean
-function N_0xe6bd7dd3fd474415(train, p1) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE777DDF3E78397E8)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1889,18 +1853,6 @@ function N_0xe78993ff9022c064(p0) end
 function N_0xef28a614b4b264b8(train, p1) end
 
 ---**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF05DFAF1ADFEF2CD)  
----_IS_* (related to CREATE_MISSION_TRAIN)
----@param trainConfig integer | string
----@param x number
----@param y number
----@param z number
----@param direction boolean
----@param p5 boolean
----@return boolean
-function N_0xf05dfaf1adfef2cd(trainConfig, x, y, z, direction, p5) end
-
----**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF57DB8E83DCD8349)  
 ---This native does not have an official description.
 ---@param p0 any
@@ -1916,12 +1868,6 @@ function N_0xf57db8e83dcd8349(p0) end
 ---@param p3 any
 ---@return any
 function N_0xf5ea41c1408695fb(p0, p1, p2, p3) end
-
----**`VEHICLE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF6E3D38869D0F7AD)  
----This native does not have an official description.
----@param p0 any
-function N_0xf6e3d38869d0f7ad(p0) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF8F7DA13CFBD4532)  
@@ -2085,6 +2031,43 @@ function SetAllVehicleGeneratorsActiveInArea(x1, y1, z1, x2, y2, z2, p6, p7) end
 function SetAllVehicleGeneratorsDisabledForVolume(volume, toggle) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xB42C87521D1BDD2F)  
+---Forces a hot air balloon to rotate/yaw toward a world coordinate.
+---
+---Notes:
+---- Balloon-only: gated to VEHICLE_TYPE_BALLOON.
+---- Used in update loops during balloon navigation so the basket keeps facing its destination instead of flying sideways or backwards.
+---- Must be called every frame while the heading should be maintained.
+---- Fits the dump order with _SET_BALLOON_GO_TO_COORD followed by _SET_BALLOON_HOVER_STATE.
+---@param balloon integer
+---@param x number
+---@param y number
+---@param z number
+function SetBalloonFaceCoord(balloon, x, y, z) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2200AB13CBD10F4E)  
+---Commands a hot air balloon to navigate toward a target world coordinate.
+---
+---Notes:
+---- Balloon-only: gated to VEHICLE_TYPE_BALLOON.
+---- Must be called every frame while travelling; if called only once, the physics/momentum can stop on the next frame.
+---- autoPower controls whether the balloon applies its own movement toward the target.
+---- speed acts as a speed/throttle multiplier; community testing suggests 1.0 as a safe baseline.
+---- The balloon does not perform obstacle avoidance and may collide with terrain/objects on a straight route.
+---- Usually paired with _SET_BALLOON_FACE_COORD so the basket faces the destination, and with _SET_BALLOON_HOVER_STATE for arrival/holding behavior.
+---
+---Lua example: https://pastebin.com/6Ev872RE
+---Video demo: https://imgur.com/a/rMKmRfC
+---@param balloon integer
+---@param x number
+---@param y number
+---@param z number
+---@param autoPower boolean
+---@param speed number
+function SetBalloonGoToCoord(balloon, x, y, z, autoPower, speed) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7C9E45A4CED2E8DA)  
 ---Params: 1.0f will make balloon hover
 ---@param balloon integer
@@ -2137,6 +2120,13 @@ function SetBoatSinksWhenWrecked(vehicle, toggle) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetBreakableVehicleLocksUnbreakable(vehicle, toggle) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF6E3D38869D0F7AD)  
+---Forces open a vehicle's primary cargo access point, such as dropping a wagon tailgate, opening a built-in lockbox, or revealing a hidden compartment.
+---One-way trigger: calling this again does not close the compartment.
+---@param vehicle integer
+function SetCargoCompartmentOpen(vehicle) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD4288603E8766FF7)  
@@ -2302,6 +2292,14 @@ function SetMissionTrainCoords(train, x, y, z) end
 function SetMissionTrainWarpToCoords(train, x, y, z, direction) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6835AFEA10E186F4)  
+---Sets rowing speed for boats with oars, such as rowboats or paddle boats.
+---speed is an enum-like value in the observed range 1..3, where higher values row faster.
+---@param boat integer
+---@param speed integer
+function SetOarsRowingSpeed(boat, speed) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFEDFA97638D61D4A)  
 ---This native does not have an official description.
 ---@param multiplier number
@@ -2347,6 +2345,14 @@ function SetRandomTrainsWhistleEnabled(train, enabled) end
 function SetRandomVehicleDensityMultiplierThisFrame(multiplier) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE6BD7DD3FD474415)  
+---Enables or disables collision-avoidance behavior for AI-controlled trains.
+---When enabled, the train can automatically stop if an obstacle or possible collision is detected ahead on the track. When disabled, it continues moving without reacting to those obstacles.
+---@param train integer
+---@param toggle boolean
+function SetTrainCollisionAvoidanceEnabled(train, toggle) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x01021EB2E96B793C)  
 ---This native does not have an official description.
 ---@param train integer
@@ -2385,6 +2391,13 @@ function SetTrainMaxSpeed(train, speed) end
 ---@param train integer
 ---@param offset number
 function SetTrainOffsetFromStation(train, offset) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x06A09A6E0C6D2A84)  
+---Enables or disables reverse movement for a train.
+---@param train integer
+---@param enable boolean
+function SetTrainReverseEnabled(train, enable) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDFBA6BBFF7CCAFBB)  
@@ -2927,6 +2940,14 @@ function SetVehicleStaysFrozenWhenCleanedUp(vehicle, toggle) end
 function SetVehicleSteerBias(vehicle, value) end
 
 ---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA13028E22564A1BD)  
+---Adds a forward buffer to the AI stopping distance for a specific vehicle.
+---Important for long vehicles such as wagons with draft horses. The AI normally calculates stopping distance from the front bounds of the vehicle; this extends that forward collision/stopping sphere.
+---@param vehicle integer
+---@param bufferDistance number
+function SetVehicleStopDistanceBuffer(vehicle, bufferDistance) end
+
+---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC84E138448507567)  
 ---This native does not have an official description.
 ---@param vehicle integer
@@ -2981,6 +3002,20 @@ function SetVehicleWheelsCanBreak(vehicle, enabled) end
 ---@param vehicle integer
 ---@param toggle boolean
 function SetVehicleWheelsCanBreakOffWhenBlowUp(vehicle, toggle) end
+
+---**`VEHICLE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x12F6C6ED3EFF42DE)  
+---Sets a hot air balloon velocity vector.
+---
+---Notes:
+---- Balloon-only: gated to VEHICLE_TYPE_BALLOON.
+---- Scripts pass GET_ENTITY_VELOCITY(...) from another entity to copy/match its motion.
+---- Used together with _SET_BALLOON_ROUTE and _SET_BALLOON_SECONDARY_TARGET as part of scripted balloon movement/control.
+---@param balloon integer
+---@param x number
+---@param y number
+---@param z number
+function SetVelocityForBalloon(balloon, x, y, z) end
 
 ---**`VEHICLE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x41CDA90EE3450921)  

@@ -1,39 +1,105 @@
 ---@meta
 
 ---**`IK` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x873C792E07A32C8B)  
+---Sets or clears the ped's current IK focus/target entity reference.
+---
+---Notes:
+---- Pass 0 as targetEntity to clear/reset the current IK focus entity.
+---- Commonly used alongside look-at / anim-scene transitions / TASK_CLEAR_LOOK_AT.
+---- Scripts often set this to the player ped when the actor should focus the player, and reset it back to 0 when leaving that state.
+---@param ped integer
+---@param targetEntity integer
+function IkSetFocusEntityForPed(ped, targetEntity) end
+
+---**`IK` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6098139150DCC745)  
+---Returns whether a specific IK index is currently active on the ped.
+---
+---Notes:
+---- ikIndex is the IK index to query.
+---- Example research usage: index 6 is used for head/look-at IK and returns true while that IK is active.
+---@param ped integer
+---@param ikIndex integer
+---@return boolean
+function InverseKinematicsIsActive(ped, ikIndex) end
+
+---**`IK` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0B9F7A01EC50448D)  
+---Makes the ped point at a target with an arm. Must be called every frame while the point-at behavior should remain active.
+---
+---args:
+---struct PointAtParams
+---{
+---	alignas(8) BOOL   isRightHand;
+---	alignas(8) float  offsetX;
+---	alignas(8) float  offsetY;
+---	alignas(8) float  offsetZ;
+---	alignas(8) Entity entity;
+---	alignas(8) int    boneIndex;
+---	alignas(8) int    flags;     // (1 << 22) attaches the point-at to the target
+---	alignas(8) int    p6;        // observed 1..5
+---	alignas(8) int    p7;        // observed 1..2
+---};
+---@param ped integer
+---@return any
+function InverseKinematicsPointAt(ped) end
+
+---**`IK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x66F9EB44342BB4C5)  
----This native does not have an official description.
+---Requests a look-at IK action for the ped using a script arg struct.
+---
+---args:
+---struct IkRequestLookAtArgs
+---{
+---	alignas(8) float  x;
+---	alignas(8) float  y;
+---	alignas(8) float  z;
+---	alignas(8) Entity targetEntity;
+---	alignas(8) int    targetBone;    // often 21030 (head) or -1
+---	alignas(8) int    flags;         // bitfield
+---	alignas(8) int    p6;
+---	alignas(8) int    durationMs;    // often 500
+---	alignas(8) int    p8;
+---	alignas(8) int    p9;
+---	alignas(8) int    p10;
+---	alignas(8) int    p11;
+---	alignas(8) int    p12;
+---	alignas(8) int    p13;
+---	alignas(8) int    p14;
+---	alignas(8) int    p15;
+---	alignas(8) int    p16;
+---	alignas(8) int    p17;
+---	alignas(8) int    p18;
+---	alignas(8) int    p19;
+---	alignas(8) int    p20;
+---	alignas(8) int    p21;
+---	alignas(8) int    p22;
+---};
+---
+---static_assert(sizeof(IkRequestLookAtArgs) == 0xB8, "incorrect IkRequestLookAtArgs size");
+---
+---Notes:
+---- Scripts use this both for entity look-at and world-position/offset look-at.
+---- Common observed fields: targetEntity, targetBone, durationMs, plus mode/priority-like fields p8 and p17..p22.
+---- If ped == 0 while a task sequence is active, the native queues an internal look-at IK task into the current sequence instead of applying immediately.
+---- Pairs naturally with _INVERSE_KINEMATICS_IS_ACTIVE / _INVERSE_KINEMATICS_SET_DISABLED_FOR_PED.
 ---@param ped integer
 ---@return any
 function InverseKinematicsRequestLookAt(ped) end
 
 ---**`IK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0EABF182FBB63D72)  
----Seems to disable IK on ped
+---Enables/disables a specific IK index on the ped.
+---
+---Notes:
+---- ikIndex is not a raw bit index; it maps to one or more internal IK flags.
+---- Observed script usage commonly passes ikIndex = 1 during wardrobe/shop-style interactions.
+---- Valid observed ikIndex range from code: 0..8.
+---- Pairs naturally with _INVERSE_KINEMATICS_IS_ACTIVE.
 ---@param ped integer
----@param p1 integer
----@param p2 boolean
-function InverseKinematicsSetDisabledForPed(ped, p1, p2) end
-
----**`IK` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0B9F7A01EC50448D)  
----This native does not have an official description.
----@param ped integer
----@return any
-function N_0x0b9f7a01ec50448d(ped) end
-
----**`IK` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6098139150DCC745)  
----This native does not have an official description.
----@param ped integer
----@param p1 integer
+---@param ikIndex integer
+---@param disabled boolean
 ---@return boolean
-function N_0x6098139150dcc745(ped, p1) end
-
----**`IK` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x873C792E07A32C8B)  
----This native does not have an official description.
----@param ped1 integer
----@param ped2 integer
-function N_0x873c792e07a32c8b(ped1, ped2) end
+function InverseKinematicsSetDisabledForPed(ped, ikIndex, disabled) end
 

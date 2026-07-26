@@ -232,13 +232,6 @@ function N_0x0cb16d05e03fb525(p0) end
 function N_0x1d97da8acb5d2582(ropeId, p1) end
 
 ---**`PHYSICS` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1FC92BDBA1106BD2)  
----This native does not have an official description.
----@param ropeId integer
----@param p1 number
-function N_0x1fc92bdba1106bd2(ropeId, p1) end
-
----**`PHYSICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x21D0890D88DFB0B0)  
 ---This native does not have an official description.
 ---@param ropeId integer
@@ -555,6 +548,14 @@ function RopeGetBreakerOfRope(ropeId) end
 ---@param ropeId integer
 ---@return number
 function RopeGetForcedLength(ropeId) end
+
+---**`PHYSICS` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1FC92BDBA1106BD2)  
+---Sets the rate used by START_ROPE_WINDING and START_ROPE_UNWINDING_FRONT to change the rope's forced length.
+---ROPE_FORCE_LENGTH directly writes the forced length instead.
+---@param ropeId integer
+---@param lengthChangeRate number
+function RopeSetLengthChangeRate(ropeId, lengthChangeRate) end
 
 ---**`PHYSICS` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDC57A637A20006ED)  

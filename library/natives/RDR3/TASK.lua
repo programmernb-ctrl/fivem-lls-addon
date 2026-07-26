@@ -1036,7 +1036,7 @@ function IsPedLeadingHorse(ped) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x508F5053E3F6F0C4)  
----Returns true if the ped's current 'IK look-at' target is within `radius` of (x, y, z). This checks the active look-at point (head/eyes) — not LOS or heading — and returns false if the ped has no active look-at target. Typical radius range: 1.0-30.0.
+---Returns true if the ped's current 'IK look-at' target is within `radius` of (x, y, z). This checks the active look-at point (head/eyes) not LOS or heading and returns false if the ped has no active look-at target. Typical radius range: 1.0-30.0.
 ---@param ped integer
 ---@param x number
 ---@param y number
@@ -2515,7 +2515,7 @@ function SetHogtieEscapeTimer(ped, time) end
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0FE797DD9F70DFA6)  
 ---Controls intimidated/hogtied ped facing.
 ---If useLimits=false, always face the player; if =true, clamp facing within [minAngle, maxAngle] degrees.
----Angle note: the range defines the allowed yaw cone around the intimidator—e.g., [0,90] permits a quarter-turn, [-30,30] a tight ±30°, and wider ranges allow more swivel.
+---Angle note: the range defines the allowed yaw cone around the intimidator e.g., [0,90] permits a quarter-turn, [-30,30] a tight ±30°, and wider ranges allow more swivel.
 ---@param ped integer
 ---@param useLimits boolean
 ---@param minAngle number
@@ -3238,11 +3238,11 @@ function TaskCutFreeHogtiedTargetPed(ped, targetPed) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x525421A507216084)  
----This native does not have an official description.
+---Extended variant of _TASK_CUT_FREE_HOGTIED_TARGET_PED. If p2 is 0.0f, it behaves like _TASK_CUT_FREE_HOGTIED_TARGET_PED; otherwise it calls a different internal path using p2.
 ---@param ped integer
 ---@param targetPed integer
 ---@param p2 number
-function TaskCutFreeHogtiedTargetPed_2(ped, targetPed, p2) end
+function TaskCutFreeHogtiedTargetPedEx(ped, targetPed, p2) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0A11F3BDEC03ED5F)  
@@ -4097,19 +4097,6 @@ function TaskGuard(ped, p1, p2) end
 function TaskGuardAssignedDefensiveArea(ped, p1, p2, p3, p4, p5, p6) end
 
 ---**`TASK` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1FC9B33976BACD6C)  
----This native does not have an official description.
----@param ped integer
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
----@param p5 any
----@param p6 any
----@param p7 any
-function TaskGuardAssignedDefensiveArea_2(ped, p1, p2, p3, p4, p5, p6, p7) end
-
----**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4A58A47A72E3FCB4)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -4117,6 +4104,19 @@ function TaskGuardAssignedDefensiveArea_2(ped, p1, p2, p3, p4, p5, p6, p7) end
 ---@param p2 number
 ---@param p3 boolean
 function TaskGuardCurrentPosition(ped, p1, p2, p3) end
+
+---**`TASK` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x1FC9B33976BACD6C)  
+---Uses CTaskSetAndGuardArea. TASK_GUARD_ASSIGNED_DEFENSIVE_AREA uses CTaskStandGuard instead.
+---@param ped integer
+---@param volume integer
+---@param x number
+---@param y number
+---@param z number
+---@param heading number
+---@param patrolProximity number
+---@param duration integer
+function TaskGuardDefensiveArea(ped, volume, x, y, z, heading, patrolProximity, duration) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF2EAB31979A7F910)  
@@ -4249,7 +4249,7 @@ function TaskKnockedOut(ped, p1, permanently) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x42AC6401ABB8C7E5)  
----koTimeOffset (seconds): offset applied to the knockout timer—positive delays recovery (longer KO), negative brings recovery sooner, 0.0 initializes with no extension (immediate baseline).
+---koTimeOffset (seconds): offset applied to the knockout timer-positive delays recovery (longer KO), negative brings recovery sooner, 0.0 initializes with no extension (immediate baseline).
 ---flags (bitmask): 1 = default variant (forwarded to the KO task ctor; R* commonly uses 1), 2 = sets an unk internal synced toggle for this task, 4 = sets another unk internal synced toggle.
 ---@param ped integer
 ---@param koTimeOffset number
@@ -5676,8 +5676,25 @@ function TaskWhistleAnim(ped, audPedWhistleType, p2) end
 
 ---**`TASK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x79197F7D2BB5E73A)  
----Smoothly transitions an active scenario actor (ped) into a specific conditional / clipset defined in the scenario's conditional-anim graph, breaking or restarting the scenario.
----Returns `true` if the transition was successfully triggered, or `false` if it failed.
+---Requests an authored transition for a ped that is currently using a scenario point, switching into a specific conditional/clipset branch defined for that scenario.
+---
+---Meta / authoring:
+---- This mirrors entries in "script_common_ca.meta" where a transition links a <FromConditionalAnims> key to a target <ClipSet> (clipsetDict + clipName).
+---- fromConditionalAnim should match the <FromConditionalAnims> name for the transition (some scripts pass 0 when they don’t care / use the default authored path).
+---
+---Notes:
+---- Scripts commonly call PED::_ADD_SCENARIO_TRANSITION(ped) immediately before this native.
+---- Return value only indicates the transition request was accepted/triggered; scripts often verify the ped is still using the scenario point afterward (PED::IS_PED_USING_THIS_SCENARIO).
+---
+---C++ style usage (from scripts):
+---- PED::_ADD_SCENARIO_TRANSITION(ped);
+---- if (TASK::_TRANSITION_SCENARIO_TO_CONDITIONAL_ANIM(ped, scenarioPoint, clipsetDict, clipName, fromConditionalAnim, 0)) {
+---    if (PED::IS_PED_USING_THIS_SCENARIO(ped, scenarioPoint)) {
+---      // transition took; continue state machine
+---    }
+---  }
+---
+---Example video: https://imgur.com/a/ReSsWNj
 ---@param ped integer
 ---@param scenarioPoint integer
 ---@param clipsetDict string

@@ -103,13 +103,13 @@ function DisableGuardZone(name) end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC805EB785824F712)  
----This native does not have an official description.
+---Reported to affect law witness creation/reporting rather than dispatch itself. When disabled, NPCs may not witness or report crimes.
 ---@param toggle boolean
 function EnableDispatchLaw(toggle) end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x710448D44A64C213)  
----This native does not have an official description.
+---Reported to affect law witness creation/reporting rather than dispatch itself. When disabled, NPCs may not witness or report crimes.
 ---@param toggle boolean
 function EnableDispatchLaw_2(toggle) end
 
@@ -117,6 +117,16 @@ function EnableDispatchLaw_2(toggle) end
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x956510F8C36B5C64)  
 ---This native does not have an official description.
 function ForceLawOnLocalPlayerImmediately() end
+
+---**`LAW` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7803436E68C32B26)  
+---Forces law to search for the player until stopped with _STOP_PLAYER_SEARCH.
+function ForcePlayerSearch() end
+
+---**`LAW` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC310239ACCCF5579)  
+---Forces law to search for the player this frame.
+function ForcePlayerSearchThisFrame() end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x54310AAB97B92816)  
@@ -195,6 +205,14 @@ function GetTimeSinceLastSeenByLaw(player) end
 function GetWantedScore(player) end
 
 ---**`LAW` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9945A3E2528A02E8)  
+---Reported to return true when law active search finds the player for the first time. Returns false when the player evades or dies.
+---Requires _SET_LAW_REGION for law to become aware of crimes.
+---@param player integer
+---@return boolean
+function HasPlayerBeenFoundByLawActiveSearch(player) end
+
+---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD743C4293F47AFAD)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -207,6 +225,12 @@ function IsGuardPedInvestigating(ped) end
 ---@param player integer
 ---@return boolean
 function IsLawIncidentActive(player) end
+
+---**`LAW` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF46108C50A22B029)  
+---Returns whether the player is in the law search state.
+---@return boolean
+function IsPlayerSearched() end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF0B67BAD53C35BD9)  
@@ -324,11 +348,6 @@ function N_0x26934083d3f2579c(player) end
 function N_0x292ad61a33a7a485() end
 
 ---**`LAW` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x29CD4896ECB66C12)  
----This native does not have an official description.
-function N_0x29cd4896ecb66c12() end
-
----**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x318F0F9A4426CFA2)  
 ---Only used in R* SP Script av_amb_camp_robbery
 ---@param ped integer
@@ -412,11 +431,6 @@ function N_0x6abc50979655bee7(player, p2) end
 function N_0x7351da734f989f4e(entity) end
 
 ---**`LAW` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7803436E68C32B26)  
----This native does not have an official description.
-function N_0x7803436e68c32b26() end
-
----**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x7EF2A2FE38D74456)  
 ---_SET_DISPATCH_*
 ---@param flag integer
@@ -480,13 +494,6 @@ function N_0x9772395cc73e8d1f(ped, name) end
 function N_0x987be590fb9d41e5(p0) end
 
 ---**`LAW` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9945A3E2528A02E8)  
----This native does not have an official description.
----@param player integer
----@return boolean
-function N_0x9945a3e2528a02e8(player) end
-
----**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9B4C564BFA7CFF37)  
 ---This native does not have an official description.
 ---@param p0 number
@@ -537,11 +544,6 @@ function N_0xbd944a3d36e992de() end
 ---@param ped integer
 ---@return boolean
 function N_0xc0df161950fb101e(ped) end
-
----**`LAW` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC310239ACCCF5579)  
----This native does not have an official description.
-function N_0xc310239acccf5579() end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC5EB2755FA25F1E9)  
@@ -662,12 +664,6 @@ function N_0xe9eb79cbf9c0f58a(player) end
 ---@param p7 number
 ---@param p8 any
 function N_0xedfc6c1fd1c964f5(player, crimeType, bounty, p3, p4, p5, p6, p7, p8) end
-
----**`LAW` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF46108C50A22B029)  
----This native does not have an official description.
----@return boolean
-function N_0xf46108c50a22b029() end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF611DE44AEB36A1D)  
@@ -897,7 +893,7 @@ function SetGuardZoneVolumeWarning(name, volume) end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8DE82BC774F3B862)  
----This native does not have an official description.
+---Temporarily disables law dispatch response even if crimes are witnessed or reported. Re-enabling after a report can resume dispatch and law search.
 ---@param toggle boolean
 function SetLawDisabled(toggle) end
 
@@ -1009,6 +1005,11 @@ function SetPostponeDisturbanceCrimesDuringCombat(player, p1) end
 ---@param player integer
 ---@param intensity integer
 function SetWantedScore(player, intensity) end
+
+---**`LAW` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x29CD4896ECB66C12)  
+---Stops the forced player search state.
+function StopPlayerSearch() end
 
 ---**`LAW` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x785177E4D57D7389)  

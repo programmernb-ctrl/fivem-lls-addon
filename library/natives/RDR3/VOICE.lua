@@ -8,7 +8,7 @@ function N_0x08797a8c03868cb8(threshold) end
 
 ---**`VOICE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0DED260A1958A82E)  
----This native does not have an official description.
+---Returns whether the local player is muted by the specified network player.
 ---@param player integer
 ---@return boolean
 function N_0x0ded260a1958a82e(player) end
