@@ -2771,9 +2771,8 @@ function NetworkRequestControlOfPickupPlacement(p0) end
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE483BB6BE686F632)  
 ---This native does not have an official description.
----@param p0 any
----@return integer
-function NetworkRequestJoin(p0) end
+---@return integer, any
+function NetworkRequestJoin() end
 
 ---**`NETWORK` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x6D206D383BB5F6B1)  
