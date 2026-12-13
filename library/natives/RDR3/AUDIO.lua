@@ -755,13 +755,6 @@ function N_0xa2323a2eae32a290(listeningToPed, ped, listenerName) end
 function N_0xa2b851605748ad0e() end
 
 ---**`AUDIO` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA6847BBA4FCDD13F)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xa6847bba4fcdd13f(p0, p1) end
-
----**`AUDIO` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA6A3A3F96B8B030E)  
 ---This native does not have an official description.
 ---@return any
@@ -1052,6 +1045,14 @@ function PlayEndCreditsMusic(play) end
 ---@param p3 boolean
 ---@param isNetwork boolean
 function PlayPain(ped, painId, p2, p3, isNetwork) end
+
+---**`AUDIO` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xA6847BBA4FCDD13F)  
+---Forces a ped to play a one-shot named pain vocalization. Does not apply damage, ragdoll the ped or create an impact sound. The actual voice clip depends on the ped's active voice set.
+---painName: PAIN_LOW
+---@param ped integer
+---@param painName string
+function PlayPainWithName(ped, painName) end
 
 ---**`AUDIO` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8E04FEDD28D42462)  

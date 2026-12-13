@@ -523,6 +523,14 @@ function GetPlayerDeadEyeMeterLevel(player, p1) end
 function GetPlayerFreeAimClosestEntity(player) end
 
 ---**`PLAYER` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3DAABE78A23694BC)  
+---Retrieves the world position the player is free aiming at.
+---Seems to return a zero vector if the distance from the player to the aimed coords is greater than 85.0.
+---@param player integer
+---@return vector3
+function GetPlayerFreeAimCoords(player) end
+
+---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9BAB31815159ABCF)  
 ---Returns the group ID the player is member of.
 ---@param player integer
@@ -1358,13 +1366,6 @@ function N_0x3c4ae8506638c7e2(p0, p1) end
 ---@param p0 any
 ---@param p1 any
 function N_0x3d9da5c9efd20d88(p0, p1) end
-
----**`PLAYER` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3DAABE78A23694BC)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x3daabe78a23694bc(p0, p1) end
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x45EF176B532CA851)  
@@ -2239,7 +2240,7 @@ function SetDeadeyeEntityAuraEffectIntensity(player, p1, p2, p3, auraIntensity, 
 
 ---**`PLAYER` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x83FCD6921FC8FD05)  
----This native does not have an official description.
+---Sets the tagging filter of the player's Dead Eye ability. Values seen in debug scripts: 6 = FILTER_RESTRICTED (tagging restricted to AI and animals), 7 = FILTER_UNRESTRICTED.
 ---@param player integer
 ---@param filter integer
 function SetDeadeyeTaggingConfig(player, filter) end

@@ -20,25 +20,11 @@ function N_0x1f56fb3fdb4eaf65(p0) end
 function N_0x291cc21d1fb6790e(p0) end
 
 ---**`PERSISTENCE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2E545965DF98D476)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0x2e545965df98d476(p0) end
-
----**`PERSISTENCE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3CA5E58C9731A16B)  
 ---This native does not have an official description.
 ---@param p0 any
 ---@param p1 any
 function N_0x3ca5e58c9731a16b(p0, p1) end
-
----**`PERSISTENCE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5A79220F6D38D7C3)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0x5a79220f6d38d7c3(p0) end
 
 ---**`PERSISTENCE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x66DAA3A9274E8E82)  
@@ -78,31 +64,17 @@ function N_0xba2c49ea6a8d24ff(p0, p1, p2, p3, p4, p5, p6) end
 
 ---**`PERSISTENCE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCFDA2518F322D836)  
----This native does not have an official description.
----@param p0 any
----@return any
-function N_0xcfda2518f322d836(p0) end
-
----**`PERSISTENCE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDC0A1F0ECEC9F0C0)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xdc0a1f0ecec9f0c0(p0, p1) end
+---Returns true if the entity is tracked by the persistent corpses manager.
+---@param entity integer
+---@return boolean
+function N_0xcfda2518f322d836(entity) end
 
 ---**`PERSISTENCE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xE225CEF1901F6108)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xe225cef1901f6108(p0, p1) end
-
----**`PERSISTENCE` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF5622FA6ACFCA7DB)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xf5622fa6acfca7db(p0, p1) end
+---Adds the ped (corpse) to the persistent corpses manager, with its persistence timestamp set to the current game clock time. If timeOffset > 0, it is subtracted from that timestamp (in game clock seconds), so the corpse starts at a later decay stage.
+---@param ped integer
+---@param timeOffset integer
+function N_0xe225cef1901f6108(ped, timeOffset) end
 
 ---**`PERSISTENCE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFC9806DA9A460093)  
@@ -120,6 +92,20 @@ function N_0xfc9806da9a460093(x1, y1, z1, x2, y2, z2) end
 ---This native does not have an official description.
 ---@param scenario integer
 function PersistenceAddScenarioLooted(scenario) end
+
+---**`PERSISTENCE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x2E545965DF98D476)  
+---Returns how many in-game hours have passed since the corpse's persistence timestamp: (game clock seconds - timestamp) / 3600, clamped to 0..65535. Returns 0 if the entity is invalid or not tracked by the persistent corpses manager.
+---@param entity integer
+---@return integer
+function PersistenceGetAgeOfCorpse(entity) end
+
+---**`PERSISTENCE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5A79220F6D38D7C3)  
+---Returns the lifetime multiplier of a persistent corpse set with _PERSISTENCE_SET_CORPSE_LIFETIME_MULTIPLIER, or -1.0 if the entity is not tracked.
+---@param entity integer
+---@return number
+function PersistenceGetCorpseLifetimeMultiplier(entity) end
 
 ---**`PERSISTENCE` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFB7CF1DE938A3E22)  
@@ -161,4 +147,19 @@ function PersistenceRefreshTownVolume(volume) end
 ---@param z number
 ---@param radius number
 function PersistenceRemoveAllEntitiesInArea(x, y, z, radius) end
+
+---**`PERSISTENCE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF5622FA6ACFCA7DB)  
+---Ages a persistent corpse: moves its persistence timestamp back by gameHours * 3600 game clock seconds, so _PERSISTENCE_GET_AGE_OF_CORPSE goes up by gameHours. Repeated calls add up. gameHours must be > 0. If the entity is not tracked yet, the value is queued and applied once it is.
+---Note: despite the SET name this adds to the age.
+---@param entity integer
+---@param gameHours integer
+function PersistenceSetAgeOfCorpse(entity, gameHours) end
+
+---**`PERSISTENCE` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xDC0A1F0ECEC9F0C0)  
+---Sets the lifetime multiplier of a persistent corpse (default 1.0). The corpse is released once timestamp + lifetime hours * 3600 * multiplier has passed, so higher values keep it longer; values >= 100000.0 keep it indefinitely. If the entity is not tracked yet, the value is queued and applied once it is.
+---@param entity integer
+---@param multiplier number
+function PersistenceSetCorpseLifetimeMultiplier(entity, multiplier) end
 

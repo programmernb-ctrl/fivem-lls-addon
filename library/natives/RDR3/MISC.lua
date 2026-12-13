@@ -554,7 +554,13 @@ function GetDistanceBetweenCoords(x1, y1, z1, x2, y2, z2, useZ) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEF50E344A8F93784)  
----https://easings.net/
+---Returns the value at progress along an easing curve from begin to end:
+---begin + (end - begin) * clamp(ease(progress), 0.0, 1.0)
+---Curve formulas match https://easings.net/ 
+---
+---progress: position along the curve; callers normalize and clamp their own range to 0-1 before calling the native.
+---begin, end: the values to interpolate between.
+---easingCurveType: see enum. Values outside the enum are unsafe (undefined behavior, may crash).
 ---
 ---enum class eEasingCurveType
 ---{
@@ -582,15 +588,14 @@ function GetDistanceBetweenCoords(x1, y1, z1, x2, y2, z2, useZ) end
 ---	TYPE_CIRCULAR_INOUT,
 ---	TYPE_BOUNCE_IN,
 ---	TYPE_BOUNCE_OUT,
----	TYPE_BOUNCE_INOUT,
----	TYPE_CUSTOM
+---	TYPE_BOUNCE_INOUT
 ---};
----@param t number
----@param b number
----@param d number
+---@param progress number
+---@param begin number
+---@param _end number
 ---@param easingCurveType integer
 ---@return number
-function GetEasingCurveValue(t, b, d, easingCurveType) end
+function GetEasingCurveValue(progress, begin, _end, easingCurveType) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEE04C0AFD4EFAF0E)  
@@ -807,6 +812,13 @@ function GetObjectFromIndexedItem(item) end
 ---Returns NULL unless UPDATE_ONSCREEN_KEYBOARD() returns 1 in the same tick.
 ---@return any
 function GetOnscreenKeyboardResult() end
+
+---**`MISC` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5170DDA6D63ACAAA)  
+---Returns the decomposed state set with SET_PED_DECOMPOSED.
+---@param ped integer
+---@return boolean
+function GetPedDecomposed(ped) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x3FFB15534067DCD4)  
@@ -1156,13 +1168,6 @@ function IsOrbisVersion() end
 ---Hardcoded to return true.
 ---@return boolean
 function IsPcVersion() end
-
----**`MISC` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x5170DDA6D63ACAAA)  
----This native does not have an official description.
----@param ped integer
----@return boolean
-function IsPedDecomposed(ped) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x36040772DF5E59A0)  
@@ -2026,7 +2031,7 @@ function SetOverrideWeather(weatherType) end
 
 ---**`MISC` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x674B90BE1115846D)  
----This native does not have an official description.
+---Sets the decomposed state of a ped or animal (usually a corpse), read it back with _GET_PED_DECOMPOSED. On its own it changes little visually: for a rotten look also apply an aged carcass damage pack with APPLY_PED_DAMAGE_PACK (e.g. PD_Deer_aged_carcass_Hvy) and use the PERSISTENCE natives for progression over time. Flies/maggots are separate PTFX.
 ---@param ped integer
 ---@param toggle boolean
 function SetPedDecomposed(ped, toggle) end

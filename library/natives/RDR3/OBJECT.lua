@@ -940,6 +940,20 @@ function SetDoorKnockingWhenLocked(doorHash, toggle) end
 function SetForceObjectThisFrame(x, y, z, p3) end
 
 ---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD503D6F0986D58BC)  
+---This native does not have an official description.
+---@param object integer
+---@param name integer | string
+function SetInfoObjectNameFromGxtLabel(object, name) end
+
+---**`OBJECT` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAEE6C800E124CFE1)  
+---This native does not have an official description.
+---@param object integer
+---@param name string
+function SetInfoObjectNameFromString(object, name) end
+
+---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xF49574E2332A8F06)  
 ---This native does not have an official description.
 ---@param object integer
@@ -1103,20 +1117,6 @@ function SetObjectMarkableInDeadeye(object, toggle) end
 ---@param p10 number
 ---@param buoyancy number
 function SetObjectPhysicsParams(object, weight, p2, p3, p4, p5, gravity, p7, p8, p9, p10, buoyancy) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xAEE6C800E124CFE1)  
----_SET_FORCE* - _SET_LOCAL*
----@param object integer
----@param name string
-function SetObjectPromptName(object, name) end
-
----**`OBJECT` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD503D6F0986D58BC)  
----_SET_FORCE* - _SET_LOCAL*
----@param object integer
----@param name integer | string
-function SetObjectPromptNameFromGxtEntry(object, name) end
 
 ---**`OBJECT` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xEB6F1A9B5510A5D2)  

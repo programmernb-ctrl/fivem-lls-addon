@@ -374,18 +374,20 @@ function SetBlipCoords(blip, posX, posY, posZ) end
 
 ---**`MAP` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x0DF2B55F717DDB10)  
----This native does not have an official description.
+---In RDR3 this gets the map card info set with SET_BLIP_FLASH_TIMER instead of setting blip flashing. Returns true and writes blipType and mapCardId if the blip has map card info.
 ---@param blip integer
 ---@return boolean, integer, integer
 function SetBlipFlashes(blip) end
 
 ---**`MAP` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x02FF4CF43B7209D1)  
----This native does not have an official description.
+---In RDR3 this sets the map card info of a blip instead of a flash timer. Required to receive map card UI events for the blip; passing 0 for blipType and mapCardId disables the events again.
+---blipType: 16-bit value, e.g. 70/100 = BLIP_TOWN, 71 = BLIP_MISSION, 72 = BLIP_CUTSCENE, 91 = BLIP_PLAYER, 93 = BLIP_FAST_TRAVEL, 96 = BLIP_POSSE_CAMP
+---mapCardId: e.g. joaat("SHOP_MOONSHINE_STILL")
 ---@param blip integer
 ---@param blipType integer
----@param blipHash integer | string
-function SetBlipFlashTimer(blip, blipType, blipHash) end
+---@param mapCardId integer | string
+function SetBlipFlashTimer(blip, blipType, mapCardId) end
 
 ---**`MAP` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x250C75EB1728CC0D)  

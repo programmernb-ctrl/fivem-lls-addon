@@ -484,11 +484,12 @@ function GetPedAmmoTypeFromWeapon(ped, weaponHash) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC71FE230A513C30F)  
----This native does not have an official description.
+---Returns the backup weapon of the ped at the specified hand attach point, see _IS_PED_CARRYING_BACKUP_WEAPON.
+---attachPoint: WEAPON_ATTACH_POINT_HAND_PRIMARY (0) or WEAPON_ATTACH_POINT_HAND_SECONDARY (1); any non-zero value is treated as 1.
 ---@param ped integer
----@param p1 boolean
+---@param attachPoint integer
 ---@return integer
-function GetPedBackupWeapon(ped, p1) end
+function GetPedBackupWeapon(ped, attachPoint) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x8425C5F057012DAB)  
@@ -989,7 +990,8 @@ function IsPedArmed(ped, flags) end
 
 ---**`WEAPON` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x486C96A0DCD2BC92)  
----Returns true if the ped is carrying a backup weapon at the specified attach point. Use GET_PED_BACKUP_WEAPON to get the weapon hash.
+---Returns true if the ped is carrying a backup weapon at the specified hand attach point. Use GET_PED_BACKUP_WEAPON to get the weapon hash.
+---attachPoint: WEAPON_ATTACH_POINT_HAND_PRIMARY (0) or WEAPON_ATTACH_POINT_HAND_SECONDARY (1); any non-zero value is treated as 1.
 ---@param ped integer
 ---@param attachPoint integer
 ---@return boolean

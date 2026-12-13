@@ -486,10 +486,15 @@ function N_0x958278b97c4affd8(p0, p1) end
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x9D37EB5003E0F2CF)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0x9d37eb5003e0f2cf(p0, p1) end
+---Enables actual value output for draws into a named rendertarget. Without this call, anything drawn only contributes its alpha channel (sprites and rects appear as black silhouettes). With it, the drawn luminance reaches the target.
+---Call it every frame after SET_TEXT_RENDER_ID, before drawing.
+---p1: always 1 in scripts, other values untested.
+---
+---Script usage: _0x9D37EB5003E0F2CF(GET_NAMED_RENDERTARGET_RENDER_ID("cata_mp_stamp_ct"), 1), directly followed by a black DRAW_RECT clear.
+---Note: the catalog stamp rendertarget (cata_mp_stamp_ct) is an L8 single channel texture, so output on that surface is always monochrome.
+---@param renderId integer
+---@param p1 integer
+function N_0x9d37eb5003e0f2cf(renderId, p1) end
 
 ---**`HUD` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xBFFF81E12A745A5F)  

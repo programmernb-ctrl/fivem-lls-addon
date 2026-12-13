@@ -122,6 +122,7 @@ function ApplyPedBloodSpecific(ped, p1, p2, p3, p4, p5, p6, p7) end
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x46DF918788CB093F)  
 ---https://github.com/femga/rdr3_discoveries/blob/master/peds_customization/ped_decals.lua
+---Aged carcass packs: PD_Deer_aged_carcass_Lit / _Med / _Hvy, PD_Human_aged_carcass_*, PD_Ex_Small_aged_carcass_*. The prefix must match the ped type.
 ---@param ped integer
 ---@param damagePack string
 ---@param damage number
@@ -5096,13 +5097,6 @@ function N_0xd049fdaf089fddb0(ped, p1, p2) end
 function N_0xd103f6dbb5442be8(ped, p1) end
 
 ---**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD2F0FE8805D91647)  
----This native does not have an official description.
----@param p0 any
----@param p1 any
-function N_0xd2f0fe8805d91647(p0, p1) end
-
----**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD355E2F1BB41087E)  
 ---This native does not have an official description.
 ---@param ped integer
@@ -5572,6 +5566,15 @@ function PedSetSimplePlayerMemory(ped, memoryType) end
 ---@param ped integer
 ---@return boolean
 function PedWasKilledByHeadshot(ped) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xD2F0FE8805D91647)  
+---Plays a one-shot facial animation/reaction on a ped, briefly blended over the ped's current facial expression. Unlike SET_FACIAL_IDLE_ANIM_OVERRIDE, this does not set a persistent facial mood and does not need to be cleared.
+---facialAnim: ONESHOTPAIN (brief pain grimace), ONESHOTSHOCKED (brief shocked/startled expression)
+---Scripts use ONESHOTSHOCKED right after setting "mood_scared", so one-shot reactions can be layered over an idle mood.
+---@param ped integer
+---@param facialAnim integer | string
+function PlayFacialAnim(ped, facialAnim) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCE7A6C1D5CDE1F9D)  
@@ -6305,6 +6308,34 @@ function SetHorseScriptedFlag(ped, toggle) end
 ---@param blendInDuration integer
 ---@param blendOutDuration integer
 function SetIkTarget(ped, ikIndex, entityLookAt, boneLookAt, offsetX, offsetY, offsetZ, p7, blendInDuration, blendOutDuration) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFCA8FB9E15FA80D3)  
+---This native does not have an official description.
+---@param ped integer
+---@param gxtEntryHash integer | string
+function SetInfoNameFromGxtLabel(ped, gxtEntryHash) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC2745D9261664901)  
+---This native does not have an official description.
+---@param ped integer
+---@param gxtEntryHash integer | string
+function SetInfoNameFromGxtLabel_2(ped, gxtEntryHash) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4A48B6E03BABB4AC)  
+---This native does not have an official description.
+---@param ped integer
+---@param name string
+function SetInfoNameFromString(ped, name) end
+
+---**`PED` `client`**  
+---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x19B14E04B009E28B)  
+---Unlike _SET_INFO_NAME_FROM_STRING, which converts any value passed to it into a plain string, this also accepts a VAR_STRING in addition to a basic string.
+---@param ped integer
+---@param name string
+function SetInfoNameFromString_2(ped, name) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFECA2081F61ED2CD)  
@@ -7447,7 +7478,7 @@ function SetPedOntoMount(ped, mount, seatIndex, p3) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x931B241409216C1F)  
----This native does not have an official description.
+---animal must be a ped with an animal component (e.g. a horse). Enables the horse items wheel (TAB) for the ped. Despite comments in some scripts, it does not make the horse rear.
 ---@param ped integer
 ---@param animal integer
 ---@param p2 boolean
@@ -7470,34 +7501,6 @@ function SetPedPanicExitScenario(ped, x, y, z) end
 ---@param ped integer
 ---@param personality integer | string
 function SetPedPersonality(ped, personality) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x4A48B6E03BABB4AC)  
----This native does not have an official description.
----@param ped integer
----@param name string
-function SetPedPromptName(ped, name) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0x19B14E04B009E28B)  
----This native does not have an official description.
----@param ped integer
----@param name string
-function SetPedPromptName_2(ped, name) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xFCA8FB9E15FA80D3)  
----This native does not have an official description.
----@param ped integer
----@param gxtEntryHash integer | string
-function SetPedPromptNameFromGxtEntry(ped, gxtEntryHash) end
-
----**`PED` `client`**  
----[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xC2745D9261664901)  
----This native does not have an official description.
----@param ped integer
----@param gxtEntryHash integer | string
-function SetPedPromptNameFromGxtEntry_2(ped, gxtEntryHash) end
 
 ---**`PED` `client`**  
 ---[Native Documentation](https://alloc8or.re/rdr3/nativedb/?n=0xCE6B874286D640BB)  
